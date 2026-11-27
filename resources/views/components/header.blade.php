@@ -11,6 +11,7 @@
         request()->routeIs('add-perjadin') => 'Form input perjadin.',
         request()->routeIs('perjadin.show') => 'Detail data perjadin.',
         request()->routeIs('perjadin.edit') => 'Edit data perjadin.',
+        request()->routeIs('perjadin-registrations.*') => 'Penerimaan dan pemeriksaan bukti asli SPJ perjalanan dinas.',
         request()->routeIs('lrfk.*') => 'Laporan realisasi fisik dan keuangan.',
         request()->routeIs('users.index') => 'Kelola data user.',
         request()->routeIs('users.create') => 'Tambah user baru.',

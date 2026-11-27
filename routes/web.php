@@ -8,6 +8,7 @@ use App\Http\Controllers\LocalTransportSbuController;
 use App\Http\Controllers\LrfkController;
 use App\Http\Controllers\PerjadinController;
 use App\Http\Controllers\PerjadinPaymentController;
+use App\Http\Controllers\PerjadinRegistrationController;
 use App\Http\Controllers\SavingAllocationController;
 use App\Http\Controllers\TaxEntryController;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +23,17 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
+
+Route::middleware('auth')->prefix('registrasi-spj')->name('perjadin-registrations.')->group(function () {
+    Route::get('/', [PerjadinRegistrationController::class, 'index'])->name('index');
+    Route::get('/tambah', [PerjadinRegistrationController::class, 'create'])->name('create');
+    Route::post('/', [PerjadinRegistrationController::class, 'store'])->name('store');
+    Route::get('/{registration}', [PerjadinRegistrationController::class, 'show'])->name('show');
+    Route::get('/{registration}/edit', [PerjadinRegistrationController::class, 'edit'])->name('edit');
+    Route::put('/{registration}', [PerjadinRegistrationController::class, 'update'])->name('update');
+    Route::post('/{registration}/serahkan', [PerjadinRegistrationController::class, 'handover'])->name('handover');
+    Route::get('/{registration}/cetak/{revision}', [PerjadinRegistrationController::class, 'print'])->whereNumber('revision')->name('print');
+});
 
 Route::get('/dasborapp', [DashboardController::class, 'index'])
     ->middleware('auth')

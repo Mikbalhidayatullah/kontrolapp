@@ -37,6 +37,16 @@
         ];
     }
 
+    if ($user) {
+        $registrationItem = ['label' => 'Registrasi SPJ', 'href' => route('perjadin-registrations.index'), 'active' => request()->routeIs('perjadin-registrations.*')];
+        if ($perjadinSbuMenu) {
+            $perjadinSbuMenu['items'][] = $registrationItem;
+            $perjadinSbuMenu['active'] = $perjadinSbuMenu['active'] || $registrationItem['active'];
+        } else {
+            $perjadinSbuMenu = ['label' => 'Registrasi SPJ', 'active' => $registrationItem['active'], 'items' => [$registrationItem]];
+        }
+    }
+
     if (in_array($role, ['admin', 'bendahara'], true)) {
         $routeLrfkEntry = request()->route('lrfkEntry');
         $routeLrfkVersion = is_object($routeLrfkEntry) ? $routeLrfkEntry->dataset_version : null;
