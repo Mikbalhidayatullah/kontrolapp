@@ -9,7 +9,7 @@ use ZipArchive;
 
 class PerjadinPaymentExcelExporter
 {
-    private const COLUMN_COUNT = 17;
+    private const COLUMN_COUNT = 20;
 
     private const MONEY_COLUMNS = [6, 9, 11, 12, 14, 15, 16];
 
@@ -75,27 +75,8 @@ class PerjadinPaymentExcelExporter
             ->values()
             ->implode(', ');
 
-        $rows[] = $this->rowXml($rowNumber, [
-            $this->stringCell(1, 'Tempat : '.($destinations !== '' ? $destinations : '-'), 2),
-            $this->blankCell(2, 2),
-            $this->blankCell(3, 2),
-            $this->blankCell(4, 2),
-            $this->blankCell(5, 2),
-            $this->blankCell(6, 2),
-            $this->blankCell(7, 2),
-            $this->stringCell(8, 'Nomor Rekening :', 2),
-            $this->blankCell(9, 2),
-            $this->blankCell(10, 2),
-            $this->blankCell(11, 2),
-            $this->blankCell(12, 2),
-            $this->blankCell(13, 2),
-            $this->blankCell(14, 2),
-            $this->blankCell(15, 2),
-            $this->blankCell(16, 2),
-            $this->blankCell(17, 2),
-        ], 22);
-        $merges[] = 'A'.$rowNumber.':G'.$rowNumber;
-        $merges[] = 'H'.$rowNumber.':'.$highestColumn.$rowNumber;
+        $rows[] = $this->rowXml($rowNumber, $this->filledRowCells(['Tempat : '.($destinations !== '' ? $destinations : '-')], 2), 22);
+        $merges[] = 'A'.$rowNumber.':'.$highestColumn.$rowNumber;
         $rowNumber += 2;
 
         [$headerRows, $headerMerges, $nextRow] = $this->headerRows($rowNumber);
@@ -140,6 +121,9 @@ class PerjadinPaymentExcelExporter
             $this->numberCell(15, $this->sumGroups($groups, 'lodging_total'), 9),
             $this->numberCell(16, $grandTotal, 9),
             $this->blankCell(17, 8),
+            $this->blankCell(18, 8),
+            $this->blankCell(19, 8),
+            $this->blankCell(20, 8),
         ], 24);
         $merges[] = 'B'.$rowNumber.':E'.$rowNumber;
         $rowNumber += 2;
@@ -194,6 +178,9 @@ class PerjadinPaymentExcelExporter
             '',
             '',
             'Jumlah Diterima',
+            'Nama Pemilik Rekening',
+            'Nomor Rekening',
+            'Nama Bank',
             'Tanda Tangan',
         ];
 
@@ -215,6 +202,9 @@ class PerjadinPaymentExcelExporter
             'Jumlah',
             '',
             '',
+            '',
+            '',
+            '',
         ];
 
         $rows = [
@@ -234,6 +224,9 @@ class PerjadinPaymentExcelExporter
             'M'.$rowNumber.':O'.$rowNumber,
             'P'.$rowNumber.':P'.($rowNumber + 1),
             'Q'.$rowNumber.':Q'.($rowNumber + 1),
+            'R'.$rowNumber.':R'.($rowNumber + 1),
+            'S'.$rowNumber.':S'.($rowNumber + 1),
+            'T'.$rowNumber.':T'.($rowNumber + 1),
         ];
 
         return [$rows, $merges, $rowNumber + 2];
@@ -263,6 +256,9 @@ class PerjadinPaymentExcelExporter
             $entry->lodging_enabled ? $this->effectiveLodgingRate($entry) : 0,
             $entry->lodging_enabled ? (int) $entry->lodging_total : 0,
             (int) $entry->grand_total,
+            $entry->employee?->bank_account_name ?? '',
+            $entry->employee?->bank_account_number ?? '',
+            $entry->employee?->bank_name ?? '',
             '',
         ];
 
@@ -273,7 +269,7 @@ class PerjadinPaymentExcelExporter
             if (is_int($value)) {
                 $cells[] = $this->numberCell($column, $value, in_array($column, self::MONEY_COLUMNS, true) ? 6 : 5);
             } else {
-                $cells[] = $this->stringCell($column, (string) $value, in_array($column, [1, 3, 7, 10, 13, 17], true) ? 5 : 4);
+                $cells[] = $this->stringCell($column, (string) $value, in_array($column, [1, 3, 7, 10, 13, 20], true) ? 5 : 4);
             }
         }
 
@@ -293,7 +289,7 @@ class PerjadinPaymentExcelExporter
         $rows = [];
         $merges = [];
         $leftRange = fn (int $row): string => 'B'.$row.':F'.$row;
-        $rightRange = fn (int $row): string => 'M'.$row.':Q'.$row;
+        $rightRange = fn (int $row): string => 'M'.$row.':T'.$row;
         $lineCells = function (?string $leftText = null, ?string $rightText = null, int $style = 12): array {
             $cells = $this->filledRowCells([], 0);
 
@@ -448,7 +444,10 @@ class PerjadinPaymentExcelExporter
             14 => 16,
             15 => 16,
             16 => 18,
-            17 => 22,
+            17 => 28,
+            18 => 20,
+            19 => 20,
+            20 => 22,
         ];
 
         $xml = '<cols>';

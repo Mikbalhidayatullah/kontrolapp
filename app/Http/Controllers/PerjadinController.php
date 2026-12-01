@@ -405,7 +405,7 @@ class PerjadinController extends Controller
                 'receipt_place' => old('receipt_place', $perjadinEntry->signature_location ?: $perjadinEntry->destination_city),
                 'receipt_date' => old('receipt_date', optional($perjadinEntry->assignment_date)->format('Y-m-d') ?: now()->format('Y-m-d')),
                 'recipient_name' => old('recipient_name', $perjadinEntry->executor_name),
-                'recipient_nip' => old('recipient_nip', ''),
+                'recipient_nip' => old('recipient_nip', $perjadinEntry->employee_nip ?? ''),
                 'approver_name' => old('approver_name', 'DR. Abubakar Hi. Abdullah, S. Pd.,M. Si.'),
                 'approver_nip' => old('approver_nip', '19730524 20012 1 002'),
                 'treasurer_name' => old('treasurer_name', 'Vivi Iriyanti, ST'),
@@ -659,6 +659,9 @@ class PerjadinController extends Controller
             'category' => ['required', 'string', Rule::in(self::CATEGORY_OPTIONS)],
             'skpd_name' => ['required', 'string', 'max:255'],
             'executor_name' => ['required', 'string', 'max:255'],
+            'employee_nip' => ['nullable', 'string', 'max:30'],
+            'employee_id' => ['nullable', 'integer', Rule::exists('perjadin_employees', 'id')],
+            'employee_link_confirmed' => ['sometimes', 'accepted'],
             'employee_status' => ['required', 'string', Rule::in(self::EMPLOYEE_STATUS_OPTIONS)],
             'position_name' => ['required', 'string', 'max:255'],
             'echelon_level' => ['required', 'string', Rule::in(self::ECHELON_OPTIONS)],
@@ -951,6 +954,7 @@ class PerjadinController extends Controller
 
         return [
             'category' => $validated['category'],
+            ...app(\App\Services\PerjadinEmployeeService::class)->resolveIdentity($validated),
             'funding_category' => $this->fundingCategoryFromRequest($request),
             'lrfk_entry_id' => $request->boolean('lrfk_link_enabled') ? (int) $validated['lrfk_entry_id'] : null,
             'skpd_name' => $validated['skpd_name'],
@@ -1199,15 +1203,14 @@ class PerjadinController extends Controller
             return;
         }
 
-        PerjadinPaymentGroup::query()->updateOrCreate(
-            [
+        PerjadinPaymentGroup::query()
+            ->where('assignment_number', $data['assignment_number'])
+            ->whereDate('assignment_date', $data['assignment_date'])
+            ->updateOrCreate([], [
                 'assignment_number' => $data['assignment_number'],
                 'assignment_date' => $data['assignment_date'],
-            ],
-            [
                 'purpose' => $purpose,
-            ]
-        );
+            ]);
     }
 
     private function gradeValueForStatus(string $employeeStatus, ?string $gradeNumber, ?string $gradeLetter): string

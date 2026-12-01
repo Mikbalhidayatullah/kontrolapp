@@ -4,9 +4,11 @@ import { initializeNavbar } from './navbar';
 import { initializeMobileNavbar } from './mobile-navbar';
 import { initializeLrfkScroll } from './lrfk-scroll';
 import { initializeBpkFunding } from './bpk-funding';
+import { initializeEmployeePickers } from './employee-picker';
 
 initializeDropdowns(document);
 initializeBpkFunding(document);
+initializeEmployeePickers(document);
 
 document.addEventListener('DOMContentLoaded', () => {
     initializeNavbar(document);

@@ -59,6 +59,9 @@
             'regional_trip_scope' => 'jenis perjalanan dalam daerah',
             'skpd_name' => 'nama SKPD',
             'executor_name' => 'nama pelaksana',
+            'employee_nip' => 'NIP pelaksana',
+            'employee_id' => 'pegawai tersimpan',
+            'employee_link_confirmed' => 'konfirmasi identitas pegawai',
             'employee_status' => 'status pegawai',
             'position_name' => 'jabatan',
             'echelon_level' => 'eselon',
@@ -440,6 +443,7 @@
                             @if($message = $inlineError('executor_name'))
                                 <p class="mt-2 text-xs text-rose-600">{{ $message }}</p>
                             @endif
+                            @include('perjadin-employees.identity', ['employeeEntry' => $entry ?? null])
                         </div>
                         <div>
                             <label for="employee_status" class="block text-sm font-medium text-slate-700">Status Pegawai</label>

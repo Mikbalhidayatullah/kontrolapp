@@ -39,6 +39,8 @@ class PerjadinEntry extends Model
         'lrfk_entry_id',
         'skpd_name',
         'executor_name',
+        'employee_id',
+        'employee_nip',
         'employee_status',
         'position_name',
         'echelon_level',
@@ -155,6 +157,11 @@ class PerjadinEntry extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function employee(): BelongsTo
+    {
+        return $this->belongsTo(PerjadinEmployee::class, 'employee_id');
     }
 
     public function updater(): BelongsTo

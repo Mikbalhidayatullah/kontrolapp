@@ -138,6 +138,7 @@
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Nama Pelaksana</p>
                     <p class="mt-1 text-lg font-semibold text-slate-900">{{ $entry->executor_name }}</p>
+                    <p class="mt-1 text-sm text-slate-500">NIP: {{ $entry->employee_nip ?: '-' }}</p>
                 </div>
                 <div class="text-right">
                     <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Grand Total</p>

@@ -80,7 +80,7 @@
                     Tidak ada surat tugas belum dicetak yang bisa diunduh.
                 </div>
             @else
-                <form action="{{ route('perjadin-payments.export.xlsx') }}" method="POST" class="mt-5 space-y-4">
+                <form action="{{ route('perjadin-payments.confirm') }}" method="POST" class="mt-5 space-y-4">
                     @csrf
                     <div class="max-h-[460px] space-y-4 overflow-y-auto pr-1">
                         @foreach ($exportGroupsByMonth as $monthGroups)

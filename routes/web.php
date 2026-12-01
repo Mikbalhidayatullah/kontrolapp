@@ -7,6 +7,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LocalTransportSbuController;
 use App\Http\Controllers\LrfkController;
 use App\Http\Controllers\PerjadinController;
+use App\Http\Controllers\PerjadinEmployeeController;
+use App\Http\Controllers\PerjadinBankConfirmationController;
 use App\Http\Controllers\PerjadinPaymentController;
 use App\Http\Controllers\PerjadinRegistrationController;
 use App\Http\Controllers\SavingAllocationController;
@@ -79,6 +81,9 @@ Route::middleware(['auth', 'role:admin,bendahara,verifikator'])->group(function 
 
 Route::middleware(['auth', 'role:admin,bendahara,verifikator'])->group(function () {
     Route::get('/perjadin', [PerjadinController::class, 'index'])->name('perjadin');
+    Route::get('/perjadin/pegawai/cari', [PerjadinEmployeeController::class, 'search'])->name('perjadin-employees.search');
+    Route::post('/perjadin/halaman-bayar/konfirmasi', [PerjadinBankConfirmationController::class, 'preview'])->middleware('role:admin,bendahara')->name('perjadin-payments.confirm');
+    Route::get('/perjadin/halaman-bayar/konfirmasi/{token}', [PerjadinBankConfirmationController::class, 'show'])->middleware('role:admin,bendahara')->name('perjadin-payments.confirm.show');
     Route::get('/perjadin/export/excel', [PerjadinController::class, 'exportExcel'])->name('perjadin.export.xlsx');
     Route::get('/perjadin/export/bpk-excel', [PerjadinController::class, 'exportBpkExcel'])->middleware('role:admin,bendahara')->name('perjadin.export.bpk.xlsx');
     Route::get('/perjadin/export/kuitansi-excel', [PerjadinController::class, 'exportReceiptExcel'])->name('perjadin.receipts.export.xlsx');

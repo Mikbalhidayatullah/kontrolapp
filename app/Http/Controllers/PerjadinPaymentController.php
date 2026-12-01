@@ -11,7 +11,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
@@ -122,46 +121,14 @@ class PerjadinPaymentController extends Controller
 
     public function exportExcel(Request $request, PerjadinPaymentExcelExporter $exporter): BinaryFileResponse|RedirectResponse
     {
-        $data = $request->validate([
-            'payment_group_ids' => ['required', 'array', 'min:1'],
-            'payment_group_ids.*' => ['integer', Rule::exists('perjadin_payment_groups', 'id')],
-        ], [
-            'payment_group_ids.required' => 'Pilih minimal satu nomor surat tugas untuk dimasukkan ke Excel.',
-            'payment_group_ids.min' => 'Pilih minimal satu nomor surat tugas untuk dimasukkan ke Excel.',
-        ]);
+        return app(PerjadinBankConfirmationController::class)->download($request, $exporter);
+    }
 
-        $paymentGroups = PerjadinPaymentGroup::query()
-            ->whereIn('id', $data['payment_group_ids'])
-            ->orderBy('assignment_date')
-            ->orderBy('assignment_number')
-            ->get();
-        $entries = $this->paidEntriesForPaymentGroups($paymentGroups);
-        $groups = $this->paymentGroups($entries);
-        $missingPurposes = $groups->filter(fn (array $group): bool => blank($group['paymentGroup']->purpose));
-
-        if ($groups->isEmpty()) {
-            return redirect()->route('perjadin-payments.index')->withErrors([
-                'payment_group_ids' => 'Data yang dipilih sudah dicetak atau tidak tersedia untuk export.',
-            ]);
-        }
-
-        if ($missingPurposes->isNotEmpty()) {
-            return redirect()->route('perjadin-payments.index')->withErrors([
-                'purpose' => 'Lengkapi tujuan/kegiatan pada setiap surat tugas sebelum download Excel.',
-            ]);
-        }
-
-        $path = $exporter->export($groups, [
-            'month' => now()->month,
-            'year' => now()->year,
-            'label' => self::PERIOD_MONTHS[now()->month],
-        ]);
-
-        return response()
-            ->download($path, 'daftar-penerimaan-perjadin-'.now()->format('Ymd-His').'.xlsx', [
-                'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-            ])
-            ->deleteFileAfterSend(true);
+    public function exportGroupsForIds(array $ids, bool $lock = false): Collection
+    {
+        $paymentGroups = PerjadinPaymentGroup::whereIn('id', $ids)->orderBy('assignment_date')->orderBy('assignment_number');
+        if ($lock) $paymentGroups->lockForUpdate();
+        return $this->paymentGroups($this->paidEntriesForPaymentGroups($paymentGroups->get(), $lock));
     }
 
     private function paymentEntries(?array $period = null, string $keyword = ''): Collection
@@ -206,13 +173,14 @@ class PerjadinPaymentController extends Controller
         return $query->get();
     }
 
-    private function paidEntriesForPaymentGroups(Collection $paymentGroups): Collection
+    private function paidEntriesForPaymentGroups(Collection $paymentGroups, bool $lock = false): Collection
     {
         if ($paymentGroups->isEmpty()) {
             return collect();
         }
 
-        return PerjadinEntry::query()
+        $query = PerjadinEntry::query()
+            ->with('employee')
             ->whereNull('paid_at')
             ->where(function ($query) use ($paymentGroups): void {
                 foreach ($paymentGroups as $paymentGroup) {
@@ -226,8 +194,9 @@ class PerjadinPaymentController extends Controller
             ->orderBy('start_date')
             ->orderBy('assignment_date')
             ->orderBy('assignment_number')
-            ->orderBy('id')
-            ->get();
+            ->orderBy('id');
+        if ($lock) $query->lockForUpdate();
+        return $query->get();
     }
 
     private function paymentGroups(Collection $entries): Collection
@@ -237,7 +206,9 @@ class PerjadinPaymentController extends Controller
             ->map(function (Collection $groupEntries): array {
                 /** @var PerjadinEntry $firstEntry */
                 $firstEntry = $groupEntries->first();
-                $paymentGroup = PerjadinPaymentGroup::query()->firstOrCreate([
+                $paymentGroup = PerjadinPaymentGroup::query()
+                    ->where('assignment_number', $firstEntry->assignment_number)
+                    ->whereDate('assignment_date', $firstEntry->assignment_date->format('Y-m-d'))->firstOrCreate([], [
                     'assignment_number' => $firstEntry->assignment_number,
                     'assignment_date' => $firstEntry->assignment_date->format('Y-m-d'),
                 ]);
