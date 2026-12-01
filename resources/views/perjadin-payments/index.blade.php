@@ -62,6 +62,7 @@
                     <a href="#pilih-surat-tugas-export" class="inline-flex items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100">
                         Pilih Surat Tugas
                     </a>
+                    <a href="{{ route('perjadin-employees.index') }}" class="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Rekening Pegawai</a>
                 </div>
             </div>
         </section>

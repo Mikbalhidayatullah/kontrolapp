@@ -26,13 +26,14 @@
 
         if (in_array($role, ['admin', 'bendahara'], true)) {
             $perjadinSbuItems[] = ['label' => 'Halaman Bayar', 'href' => route('perjadin-payments.index'), 'active' => request()->routeIs('perjadin-payments.*')];
+            $perjadinSbuItems[] = ['label' => 'Rekening Pegawai', 'href' => route('perjadin-employees.index'), 'active' => request()->routeIs('perjadin-employees.*')];
         }
 
         $perjadinSbuItems[] = ['label' => 'SBU', 'href' => route('local-transport-sbus.index'), 'active' => request()->routeIs('local-transport-sbus.*')];
 
         $perjadinSbuMenu = [
             'label' => 'Perjadin & SBU',
-            'active' => request()->routeIs('perjadin') || request()->routeIs('add-perjadin') || request()->routeIs('perjadin.*') || request()->routeIs('perjadin-payments.*') || request()->routeIs('local-transport-sbus.*'),
+            'active' => request()->routeIs('perjadin') || request()->routeIs('add-perjadin') || request()->routeIs('perjadin.*') || request()->routeIs('perjadin-payments.*') || request()->routeIs('perjadin-employees.*') || request()->routeIs('local-transport-sbus.*'),
             'items' => $perjadinSbuItems,
         ];
     }

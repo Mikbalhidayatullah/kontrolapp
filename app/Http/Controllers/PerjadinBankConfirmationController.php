@@ -47,7 +47,7 @@ class PerjadinBankConfirmationController extends Controller
             return ['entry' => $entry, 'employee' => $employee];
         });
 
-        return view('perjadin-payments.confirm', ['title' => 'Konfirmasi Rekening Penerima', 'confirmationToken' => $token, 'recipients' => $recipients, 'grandTotal' => $groups->sum('total'), 'banks' => PerjadinEmployee::whereNotNull('bank_name')->distinct()->orderBy('bank_name')->pluck('bank_name')->merge(['BCA', 'BNI', 'BRI', 'BTN', 'Mandiri', 'BSI'])->unique()->sort()->values()]);
+        return view('perjadin-payments.confirm', ['title' => 'Konfirmasi Rekening Penerima', 'confirmationToken' => $token, 'recipients' => $recipients, 'grandTotal' => $groups->sum('total'), 'banks' => PerjadinEmployee::whereNotNull('bank_name')->distinct()->orderBy('bank_name')->pluck('bank_name')->merge(['BPD MALUKU', 'BCA', 'BNI', 'BRI', 'BTN', 'Mandiri', 'BSI'])->unique()->sort()->values()]);
     }
 
     public function download(Request $request, PerjadinPaymentExcelExporter $exporter): BinaryFileResponse|RedirectResponse

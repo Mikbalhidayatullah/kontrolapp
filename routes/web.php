@@ -82,6 +82,9 @@ Route::middleware(['auth', 'role:admin,bendahara,verifikator'])->group(function 
 Route::middleware(['auth', 'role:admin,bendahara,verifikator'])->group(function () {
     Route::get('/perjadin', [PerjadinController::class, 'index'])->name('perjadin');
     Route::get('/perjadin/pegawai/cari', [PerjadinEmployeeController::class, 'search'])->name('perjadin-employees.search');
+    Route::get('/perjadin/rekening-pegawai', [PerjadinEmployeeController::class, 'index'])->middleware('role:admin,bendahara')->name('perjadin-employees.index');
+    Route::get('/perjadin/rekening-pegawai/{employee}/edit', [PerjadinEmployeeController::class, 'edit'])->middleware('role:admin,bendahara')->name('perjadin-employees.edit');
+    Route::put('/perjadin/rekening-pegawai/{employee}', [PerjadinEmployeeController::class, 'update'])->middleware('role:admin,bendahara')->name('perjadin-employees.update');
     Route::post('/perjadin/halaman-bayar/konfirmasi', [PerjadinBankConfirmationController::class, 'preview'])->middleware('role:admin,bendahara')->name('perjadin-payments.confirm');
     Route::get('/perjadin/halaman-bayar/konfirmasi/{token}', [PerjadinBankConfirmationController::class, 'show'])->middleware('role:admin,bendahara')->name('perjadin-payments.confirm.show');
     Route::get('/perjadin/export/excel', [PerjadinController::class, 'exportExcel'])->name('perjadin.export.xlsx');

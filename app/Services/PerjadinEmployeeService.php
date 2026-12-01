@@ -78,17 +78,34 @@ class PerjadinEmployeeService
             throw ValidationException::withMessages([$error.'link_confirmed' => 'Nama berbeda. Setujui penghubungan pegawai terlebih dahulu.']);
         }
         $employee ??= new PerjadinEmployee(['nip' => $data['nip'], 'name' => $entry->executor_name, 'institution' => $entry->skpd_name, 'source' => 'payment']);
-        $before = $employee->only(self::BANK_FIELDS);
-        $employee->fill(collect($data)->only(self::BANK_FIELDS)->map(fn ($v) => trim($v))->all());
-        if (! $employee->exists || $employee->isDirty(self::BANK_FIELDS) || ! $employee->bank_confirmed_at) {
-            $employee->bank_version = ($employee->bank_version ?? 0) + 1;
-            $employee->bank_confirmed_at = now();
-            $employee->save();
-            DB::table('perjadin_employee_bank_changes')->insert(['employee_id' => $employee->id, 'actor_id' => $actor->id, 'actor_name' => $actor->name, 'before' => json_encode($before), 'after' => json_encode($employee->only(self::BANK_FIELDS)), 'created_at' => now()]);
-        }
+        $this->persistBank($employee, $data, $actor);
         $entry->forceFill(['employee_id' => $employee->id, 'employee_nip' => $employee->nip])->save();
         $entry->setRelation('employee', $employee);
 
         return $employee;
+    }
+
+    public function updateBankAccount(PerjadinEmployee $employee, array $data, User $actor): void
+    {
+        DB::transaction(function () use ($employee, $data, $actor): void {
+            $locked = PerjadinEmployee::whereKey($employee->id)->lockForUpdate()->firstOrFail();
+            if ($locked->bank_version !== (int) $data['bank_version']) {
+                throw ValidationException::withMessages(['bank_version' => 'Rekening sudah diperbarui operator lain. Muat ulang halaman dan periksa data terbaru sebelum menyimpan.']);
+            }
+            $this->persistBank($locked, $data, $actor, array_key_exists('institution', $data));
+        }, 3);
+    }
+
+    private function persistBank(PerjadinEmployee $employee, array $data, User $actor, bool $includeInstitution = false): void
+    {
+        $fields = $includeInstitution ? [...self::BANK_FIELDS, 'institution'] : self::BANK_FIELDS;
+        $before = $employee->only($fields);
+        $employee->fill(collect($data)->only($fields)->map(fn ($v) => $v === null ? null : trim($v))->all());
+        if (! $employee->exists || $employee->isDirty($fields) || ! $employee->bank_confirmed_at) {
+            $employee->bank_version = ($employee->bank_version ?? 0) + 1;
+            $employee->bank_confirmed_at = now();
+            $employee->save();
+            DB::table('perjadin_employee_bank_changes')->insert(['employee_id' => $employee->id, 'actor_id' => $actor->id, 'actor_name' => $actor->name, 'before' => json_encode($before), 'after' => json_encode($employee->only($fields)), 'created_at' => now()]);
+        }
     }
 }

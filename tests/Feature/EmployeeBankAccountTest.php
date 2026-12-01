@@ -58,6 +58,7 @@ class EmployeeBankAccountTest extends TestCase
         $this->actingAs($user)->post(route('perjadin-payments.export.xlsx'), ['payment_group_ids' => [$group->id]])
             ->assertSessionHasErrors('confirmation_token');
         $response = $this->post(route('perjadin-payments.confirm'), ['payment_group_ids' => [$group->id]])->assertOk();
+        $response->assertSee('value="BPD MALUKU"', false);
         $token = $response->viewData('confirmationToken');
         $this->post(route('perjadin-payments.export.xlsx'), ['confirmation_token' => $token, 'recipients' => [$entry->id => $this->recipient()]])
             ->assertSessionHasErrors('confirmed');
