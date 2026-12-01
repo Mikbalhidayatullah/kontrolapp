@@ -115,6 +115,55 @@ class EmployeeAccountDirectoryTest extends TestCase
         $this->assertSame('0012345678', $employee->fresh()->bank_account_number);
     }
 
+    public function test_manual_account_creation_preserves_zeros_and_audits_without_linking_perjadin(): void
+    {
+        $user = $this->user('bendahara');
+        $this->actingAs($user)->get(route('perjadin-employees.index'))->assertOk()->assertSee('Tambahkan Rekening');
+        $this->get(route('perjadin-employees.create'))->assertOk()->assertSee('value="BPD MALUKU"', false);
+        $this->post(route('perjadin-employees.store'), $this->newAccount())->assertSessionHasNoErrors()->assertRedirect();
+        $employee = PerjadinEmployee::firstOrFail();
+        $this->assertSame('0012345678', $employee->bank_account_number);
+        $this->assertSame('PEMILIK CONTOH', $employee->bank_account_name);
+        $this->assertSame('Pegawai Contoh, SE', $employee->name);
+        $this->assertSame('199001012020011001', $employee->nip);
+        $this->assertSame('manual', $employee->source);
+        $this->assertSame(1, $employee->bank_version);
+        $this->assertDatabaseHas('perjadin_employee_bank_changes', ['employee_id' => $employee->id, 'actor_id' => $user->id]);
+        $this->assertDatabaseCount('perjadin_entries', 0);
+    }
+
+    public function test_manual_creation_rejects_duplicate_nip_and_invalid_input_without_overwriting(): void
+    {
+        $employee = $this->employee();
+        $this->actingAs($this->user())->post(route('perjadin-employees.store'), $this->newAccount())->assertSessionHasErrors('nip');
+        $this->assertDatabaseCount('perjadin_employees', 1);
+        $this->assertSame('0012345678', $employee->fresh()->bank_account_number);
+        $data = $this->newAccount();
+        $data['nip'] = '123';
+        $data['name'] = '';
+        $data['bank_account_number'] = 'abc';
+        $data['institution'] = ['invalid'];
+        $this->from(route('perjadin-employees.create'))->post(route('perjadin-employees.store'), $data)->assertSessionHasErrors(['nip', 'name', 'bank_account_number', 'institution']);
+        $this->get(route('perjadin-employees.create'))->assertOk();
+        $this->assertDatabaseCount('perjadin_employee_bank_changes', 0);
+    }
+
+    public function test_manual_account_creation_is_restricted_to_admin_and_bendahara(): void
+    {
+        $this->get(route('perjadin-employees.create'))->assertRedirect(route('login'));
+        $this->actingAs($this->user())->get(route('perjadin-employees.create'))->assertOk();
+        foreach (['verifikator', 'operator'] as $role) {
+            $this->actingAs($this->user($role))->get(route('perjadin-employees.create'))->assertForbidden();
+            $this->post(route('perjadin-employees.store'), $this->newAccount())->assertForbidden();
+        }
+        $this->assertDatabaseCount('perjadin_employees', 0);
+    }
+
+    private function newAccount(): array
+    {
+        return ['name' => 'Pegawai Contoh, SE', 'nip' => '199001012020011001', 'institution' => 'Instansi Contoh', 'bank_account_name' => 'PEMILIK CONTOH', 'bank_account_number' => '0012345678', 'bank_name' => 'BPD MALUKU'];
+    }
+
     private function user(string $role = 'admin'): User
     {
         return User::factory()->create(['role' => $role, 'is_active' => true]);

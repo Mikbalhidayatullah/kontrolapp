@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\PerjadinEmployee;
 use App\Models\PerjadinEntry;
 use App\Models\User;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -83,6 +84,20 @@ class PerjadinEmployeeService
         $entry->setRelation('employee', $employee);
 
         return $employee;
+    }
+
+    public function createBankAccount(array $data, User $actor): PerjadinEmployee
+    {
+        try {
+            return DB::transaction(function () use ($data, $actor): PerjadinEmployee {
+                $employee = new PerjadinEmployee(['nip' => $data['nip'], 'name' => $data['name'], 'source' => 'manual']);
+                $this->persistBank($employee, $data, $actor, true);
+
+                return $employee;
+            }, 3);
+        } catch (UniqueConstraintViolationException) {
+            throw ValidationException::withMessages(['nip' => 'NIP sudah terdaftar. Cari pegawai tersebut dan gunakan Edit.']);
+        }
     }
 
     public function updateBankAccount(PerjadinEmployee $employee, array $data, User $actor): void

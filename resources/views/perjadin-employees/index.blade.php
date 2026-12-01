@@ -3,6 +3,7 @@
     <div class="space-y-5">
         <div class="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 lg:flex-row lg:items-end">
             <p class="text-sm text-slate-500">{{ number_format($employees->total(), 0, ',', '.') }} pegawai</p>
+            <a href="{{ route('perjadin-employees.create') }}" class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"><span aria-hidden="true">+</span>Tambahkan Rekening</a>
             <form method="GET" action="{{ route('perjadin-employees.index') }}" class="flex w-full flex-wrap gap-2 lg:w-auto">
                 <label for="account-keyword" class="sr-only">Cari rekening pegawai</label>
                 <input id="account-keyword" name="keyword" type="search" value="{{ $keyword }}" maxlength="255" placeholder="Cari nama, NIP, rekening, bank..." class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm lg:w-80" />

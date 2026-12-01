@@ -29,6 +29,33 @@ class PerjadinEmployeeController extends Controller
             ->header('Cache-Control', 'private, no-store');
     }
 
+    public function create(): Response
+    {
+        return response()->view('perjadin-employees.create', [
+            'title' => 'Tambahkan Rekening Pegawai',
+            'banks' => PerjadinEmployee::whereNotNull('bank_name')->distinct()->orderBy('bank_name')->pluck('bank_name')->push('BPD MALUKU')->unique()->sort()->values(),
+        ])->header('Cache-Control', 'private, no-store');
+    }
+
+    public function store(Request $request, PerjadinEmployeeService $service): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'nip' => ['required', 'string', 'regex:/^\d{18}$/D', 'unique:perjadin_employees,nip'],
+            'institution' => ['nullable', 'string', 'max:255'],
+            'bank_account_name' => ['required', 'string', 'max:255'],
+            'bank_account_number' => ['required', 'string', 'regex:/^\d{6,34}$/D'],
+            'bank_name' => ['required', 'string', 'max:100'],
+        ], [
+            'nip.regex' => 'NIP harus berisi tepat 18 angka.',
+            'nip.unique' => 'NIP sudah terdaftar. Cari pegawai tersebut di daftar rekening lalu gunakan Edit.',
+            'bank_account_number.regex' => 'Nomor rekening harus berisi 6-34 angka tanpa spasi.',
+        ], ['name' => 'nama pegawai', 'nip' => 'NIP', 'institution' => 'nama instansi', 'bank_account_name' => 'nama pemilik rekening', 'bank_account_number' => 'nomor rekening', 'bank_name' => 'nama bank']);
+        $employee = $service->createBankAccount($data, $request->user());
+
+        return redirect()->route('perjadin-employees.edit', $employee)->with('status', 'Rekening pegawai berhasil ditambahkan.');
+    }
+
     public function edit(PerjadinEmployee $employee): Response
     {
         return response()->view('perjadin-employees.edit', [

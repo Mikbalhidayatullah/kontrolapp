@@ -83,6 +83,8 @@ Route::middleware(['auth', 'role:admin,bendahara,verifikator'])->group(function 
     Route::get('/perjadin', [PerjadinController::class, 'index'])->name('perjadin');
     Route::get('/perjadin/pegawai/cari', [PerjadinEmployeeController::class, 'search'])->name('perjadin-employees.search');
     Route::get('/perjadin/rekening-pegawai', [PerjadinEmployeeController::class, 'index'])->middleware('role:admin,bendahara')->name('perjadin-employees.index');
+    Route::get('/perjadin/rekening-pegawai/tambah', [PerjadinEmployeeController::class, 'create'])->middleware('role:admin,bendahara')->name('perjadin-employees.create');
+    Route::post('/perjadin/rekening-pegawai', [PerjadinEmployeeController::class, 'store'])->middleware('role:admin,bendahara')->name('perjadin-employees.store');
     Route::get('/perjadin/rekening-pegawai/{employee}/edit', [PerjadinEmployeeController::class, 'edit'])->middleware('role:admin,bendahara')->name('perjadin-employees.edit');
     Route::put('/perjadin/rekening-pegawai/{employee}', [PerjadinEmployeeController::class, 'update'])->middleware('role:admin,bendahara')->name('perjadin-employees.update');
     Route::post('/perjadin/halaman-bayar/konfirmasi', [PerjadinBankConfirmationController::class, 'preview'])->middleware('role:admin,bendahara')->name('perjadin-payments.confirm');
