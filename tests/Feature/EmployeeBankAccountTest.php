@@ -137,6 +137,12 @@ class EmployeeBankAccountTest extends TestCase
             $this->assertSame(0, $this->artisan('perjadin:import-rekening', ['file' => $path]), Artisan::output());
             $this->assertDatabaseCount('perjadin_employees', 1);
             $this->assertSame('NAMA TERKONFIRMASI', PerjadinEmployee::first()->bank_account_name);
+            $archived = PerjadinEmployee::first();
+            $archived->delete();
+            $this->assertSame(0, $this->artisan('perjadin:import-rekening', ['file' => $path]), Artisan::output());
+            $this->assertNull(PerjadinEmployee::first());
+            $this->assertSame(1, PerjadinEmployee::withTrashed()->count());
+            $this->assertTrue(PerjadinEmployee::withTrashed()->first()->trashed());
         } finally {
             unlink($path);
         }
@@ -263,6 +269,132 @@ class EmployeeBankAccountTest extends TestCase
         $this->put(route('perjadin.update', $entry), $payload)->assertSessionHasNoErrors()->assertRedirect();
         $this->assertSame('Pelaksana Dinas Lain, S.Pd', $entry->fresh()->executor_name);
         $this->assertSame('Pelaksana Dinas Lain, SE', $entry->employee->fresh()->name);
+    }
+
+    public function test_unknown_recipients_can_export_blank_bank_cells_without_creating_employees(): void
+    {
+        $user = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $first = $this->entry($user);
+        $second = $this->entry($user);
+        $preview = $this->actingAs($user)->post(route('perjadin-payments.confirm'), ['payment_group_ids' => [$this->group($first)->id]])->assertOk();
+        $blank = ['employee_id' => '', 'nip' => '', 'bank_version' => 0, 'bank_account_name' => '', 'bank_account_number' => '', 'bank_name' => ''];
+        $response = $this->post(route('perjadin-payments.export.xlsx'), ['confirmation_token' => $preview->viewData('confirmationToken'), 'confirmed' => '1', 'recipients' => [$first->id => $blank, $second->id => $blank]])->assertDownload();
+        $this->assertDatabaseCount('perjadin_employees', 0);
+        $this->assertDatabaseCount('perjadin_employee_bank_changes', 0);
+        $this->assertNull($first->fresh()->employee_id);
+        $this->assertSame(100000, $first->fresh()->grand_total);
+        $zip = new ZipArchive;
+        $zip->open($response->baseResponse->getFile()->getPathname());
+        $xml = simplexml_load_string($zip->getFromName('xl/worksheets/sheet1.xml'));
+        $ns = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+        $count = 0;
+        foreach ($xml->children($ns)->sheetData->row as $row) {
+            $cells = $row->children($ns)->c;
+            if ((string) $cells[1]->children($ns)->is->t !== $first->executor_name) {
+                continue;
+            }
+            foreach ([16, 17, 18] as $column) {
+                $this->assertSame('', (string) $cells[$column]->children($ns)->is->t);
+            }
+            $count++;
+        }
+        $this->assertSame(2, $count);
+        $zip->close();
+        unlink($response->baseResponse->getFile()->getPathname());
+    }
+
+    public function test_missing_bank_data_does_not_bypass_existing_accounts_or_allow_partial_data(): void
+    {
+        $user = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $employee = $this->employee();
+        $entry = $this->entry($user);
+        $entry->update(['employee_id' => $employee->id, 'employee_nip' => $employee->nip]);
+        $preview = $this->actingAs($user)->post(route('perjadin-payments.confirm'), ['payment_group_ids' => [$this->group($entry)->id]])->assertOk();
+        $blank = ['employee_id' => $employee->id, 'nip' => $employee->nip, 'bank_version' => 0, 'bank_account_name' => '', 'bank_account_number' => '', 'bank_name' => ''];
+        $this->post(route('perjadin-payments.export.xlsx'), ['confirmation_token' => $preview->viewData('confirmationToken'), 'confirmed' => '1', 'recipients' => [$entry->id => $blank]])->assertSessionHasErrors('recipients.'.$entry->id.'.bank_account_name');
+        $blank['bank_account_name'] = 'DIISI SEBAGIAN';
+        $this->post(route('perjadin-payments.export.xlsx'), ['confirmation_token' => $preview->viewData('confirmationToken'), 'confirmed' => '1', 'recipients' => [$entry->id => $blank]])->assertSessionHasErrors('recipients.'.$entry->id.'.bank_account_number');
+        $this->assertSame('0012345678', $employee->fresh()->bank_account_number);
+        $this->assertDatabaseCount('perjadin_employee_bank_changes', 0);
+    }
+
+    public function test_identity_only_employee_can_export_without_bank_details(): void
+    {
+        $user = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $employee = $this->employee();
+        $employee->update(['bank_account_name' => null, 'bank_account_number' => null, 'bank_name' => null]);
+        $entry = $this->entry($user);
+        $entry->update(['employee_id' => $employee->id, 'employee_nip' => $employee->nip]);
+        $preview = $this->actingAs($user)->post(route('perjadin-payments.confirm'), ['payment_group_ids' => [$this->group($entry)->id]])->assertOk();
+        $blank = ['employee_id' => $employee->id, 'nip' => $employee->nip, 'bank_version' => 0, 'bank_account_name' => '', 'bank_account_number' => '', 'bank_name' => ''];
+        $response = $this->post(route('perjadin-payments.export.xlsx'), ['confirmation_token' => $preview->viewData('confirmationToken'), 'confirmed' => '1', 'recipients' => [$entry->id => $blank]])->assertDownload();
+        $this->assertNull($employee->fresh()->bank_account_number);
+        $this->assertDatabaseCount('perjadin_employee_bank_changes', 0);
+        unlink($response->baseResponse->getFile()->getPathname());
+    }
+
+    public function test_blank_export_still_checks_an_existing_nip_when_payload_nip_is_empty(): void
+    {
+        $user = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $employee = $this->employee();
+        $entry = $this->entry($user);
+        $entry->update(['employee_nip' => $employee->nip]);
+        $preview = $this->actingAs($user)->post(route('perjadin-payments.confirm'), ['payment_group_ids' => [$this->group($entry)->id]])->assertOk();
+        $blank = ['employee_id' => '', 'nip' => '', 'bank_version' => 0, 'bank_account_name' => '', 'bank_account_number' => '', 'bank_name' => ''];
+        $this->post(route('perjadin-payments.export.xlsx'), ['confirmation_token' => $preview->viewData('confirmationToken'), 'confirmed' => '1', 'recipient_payload' => json_encode([$entry->id => $blank])])->assertSessionHasErrors('recipients.'.$entry->id.'.bank_account_name');
+    }
+
+    public function test_same_nip_cannot_mix_blank_and_filled_bank_rows_in_one_export(): void
+    {
+        $user = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $first = $this->entry($user);
+        $second = $this->entry($user);
+        $preview = $this->actingAs($user)->post(route('perjadin-payments.confirm'), ['payment_group_ids' => [$this->group($first)->id]])->assertOk();
+        $blank = array_replace($this->recipient(), ['bank_account_name' => '', 'bank_account_number' => '', 'bank_name' => '']);
+        $this->post(route('perjadin-payments.export.xlsx'), ['confirmation_token' => $preview->viewData('confirmationToken'), 'confirmed' => '1', 'recipients' => [$first->id => $blank, $second->id => $this->recipient()]])->assertSessionHasErrors('recipients.'.$second->id.'.nip');
+        $this->assertDatabaseCount('perjadin_employees', 0);
+    }
+
+    public function test_blank_export_rejects_an_unlinked_exact_name_in_archives(): void
+    {
+        $user = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $employee = $this->employee();
+        $entry = $this->entry($user);
+        $entry->update(['executor_name' => $employee->name]);
+        $employee->delete();
+        $preview = $this->actingAs($user)->post(route('perjadin-payments.confirm'), ['payment_group_ids' => [$this->group($entry)->id]])->assertOk();
+        $blank = ['employee_id' => '', 'nip' => '', 'bank_version' => 0, 'bank_account_name' => '', 'bank_account_number' => '', 'bank_name' => ''];
+        $this->post(route('perjadin-payments.export.xlsx'), ['confirmation_token' => $preview->viewData('confirmationToken'), 'confirmed' => '1', 'recipients' => [$entry->id => $blank]])->assertSessionHasErrors('recipients.'.$entry->id.'.nip');
+    }
+
+    public function test_unrelated_identity_cannot_suppress_an_exact_name_stored_account(): void
+    {
+        $user = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $employee = $this->employee();
+        $entry = $this->entry($user);
+        $entry->update(['executor_name' => $employee->name]);
+        $other = PerjadinEmployee::create(['name' => 'PEGAWAI LAIN', 'nip' => '199101012020011002']);
+        $preview = $this->actingAs($user)->post(route('perjadin-payments.confirm'), ['payment_group_ids' => [$this->group($entry)->id]])->assertOk();
+        $blank = ['employee_id' => $other->id, 'nip' => $other->nip, 'bank_version' => 0, 'bank_account_name' => '', 'bank_account_number' => '', 'bank_name' => ''];
+        $this->post(route('perjadin-payments.export.xlsx'), ['confirmation_token' => $preview->viewData('confirmationToken'), 'confirmed' => '1', 'recipients' => [$entry->id => $blank]])->assertSessionHasErrors('recipients.'.$entry->id.'.bank_account_name');
+    }
+
+    public function test_linked_identity_cannot_mix_blank_and_filled_rows_when_posted_nip_is_cleared(): void
+    {
+        $user = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $employee = $this->employee();
+        $employee->update(['bank_account_name' => null, 'bank_account_number' => null, 'bank_name' => null]);
+        $first = $this->entry($user);
+        $second = $this->entry($user);
+        foreach ([$first, $second] as $entry) {
+            $entry->update(['employee_id' => $employee->id]);
+        }
+        $preview = $this->actingAs($user)->post(route('perjadin-payments.confirm'), ['payment_group_ids' => [$this->group($first)->id]])->assertOk();
+        $blank = ['employee_id' => $employee->id, 'nip' => '', 'bank_version' => 0, 'bank_account_name' => '', 'bank_account_number' => '', 'bank_name' => ''];
+        $filled = $this->recipient() + ['employee_id' => $employee->id];
+        $this->post(route('perjadin-payments.export.xlsx'), ['confirmation_token' => $preview->viewData('confirmationToken'), 'confirmed' => '1', 'recipients' => [$first->id => $blank, $second->id => $filled]])->assertSessionHasErrors('recipients.'.$second->id.'.nip');
+        $this->assertDatabaseCount('perjadin_employee_bank_changes', 0);
+        $this->assertNull($employee->fresh()->bank_account_number);
     }
 
     private function employee(): PerjadinEmployee

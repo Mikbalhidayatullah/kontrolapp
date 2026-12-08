@@ -14,6 +14,7 @@ use App\Models\RepresentationSbu;
 use App\Models\TravelDestinationRegion;
 use App\Services\PerjadinBpkExcelExporter;
 use App\Services\PerjadinExcelExporter;
+use App\Services\PerjadinEmployeeService;
 use App\Services\PerjadinReceiptExcelExporter;
 use App\Services\LrfkPerjadinService;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -528,7 +529,7 @@ class PerjadinController extends Controller
         $receiptFile = $this->storePdf($request, 'receipt_file', 'proofs/perjadin/receipts');
         $reportFile = $this->storePdf($request, 'report_file', 'proofs/perjadin/reports');
 
-        PerjadinEntry::create([
+        app(PerjadinEmployeeService::class)->withActiveIdentity($data, fn () => PerjadinEntry::create([
             ...$data,
             'activity_file_path' => $activityFile['path'],
             'activity_file_original_name' => $activityFile['name'],
@@ -537,7 +538,7 @@ class PerjadinController extends Controller
             'report_file_path' => $reportFile['path'],
             'report_file_original_name' => $reportFile['name'],
             'created_by' => $request->user()->id,
-        ]);
+        ]));
         $this->syncPaymentGroupPurpose($data, $assignmentPurpose);
 
         return redirect()->route('perjadin', [
@@ -569,7 +570,7 @@ class PerjadinController extends Controller
         $nextReportPath = $reportFile['path'] ?? ($removeReportFile ? null : $perjadinEntry->report_file_path);
         $nextReportName = $reportFile['name'] ?? ($removeReportFile ? null : $perjadinEntry->report_file_original_name);
 
-        $perjadinEntry->update([
+        app(PerjadinEmployeeService::class)->withActiveIdentity($data, fn () => $perjadinEntry->update([
             ...$data,
             'activity_file_path' => $nextActivityPath,
             'activity_file_original_name' => $nextActivityName,
@@ -578,7 +579,7 @@ class PerjadinController extends Controller
             'report_file_path' => $nextReportPath,
             'report_file_original_name' => $nextReportName,
             'updated_by' => $request->user()->id,
-        ]);
+        ]));
         $this->syncPaymentGroupPurpose($data, $assignmentPurpose);
 
         if (($activityFile['path'] || $removeActivityFile) && $oldActivityPath) {
@@ -655,6 +656,7 @@ class PerjadinController extends Controller
 
     private function validatedData(Request $request): array
     {
+        if ($request->has('employee_nip')) $request->merge(['employee_nip' => PerjadinEmployeeService::normalizeNip($request->input('employee_nip'))]);
         $validator = Validator::make($request->all(), [
             'category' => ['required', 'string', Rule::in(self::CATEGORY_OPTIONS)],
             'skpd_name' => ['required', 'string', 'max:255'],

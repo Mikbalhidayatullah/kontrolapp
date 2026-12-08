@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { collectRecipientPayload, clearEmployeeIdentity } from '../../resources/js/employee-picker.js';
+import { collectRecipientPayload, clearEmployeeIdentity, initializeEmployeePickers } from '../../resources/js/employee-picker.js';
 
 test('recipient payload preserves leading zeros and excludes unrelated fields', () => {
     const result = collectRecipientPayload(new Map([
@@ -32,4 +32,43 @@ test('changing NIP clears every bank detail from the previously selected person'
     assert.equal(fields.bank_account_number.value, '');
     assert.equal(fields.bank_name.value, '');
     assert.equal(consent.checked, false);
+});
+
+function nipPicker() {
+    const handlers = {};
+    const fields = Object.fromEntries(['id', 'nip', 'bank_version', 'bank_account_name', 'bank_account_number', 'bank_name'].map((key) => [key, { value: 'stored', addEventListener: (event, fn) => { handlers[event] = fn; } }]));
+    fields.nip.value = '199001012020011001';
+    const consent = { checked: true };
+    const selected = { textContent: 'Pegawai tersimpan' };
+    const picker = {
+        querySelector(selector) {
+            if (selector === '[data-employee-search]') return { addEventListener() {}, setAttribute() {} };
+            if (selector === '[data-employee-results]') return { hidden: true };
+            if (selector === '[data-employee-selected]') return selected;
+            if (selector === '[data-employee-consent]') return consent;
+            return fields[selector.match(/="([a-z_]+)"/)[1]];
+        },
+        addEventListener() {},
+    };
+    initializeEmployeePickers({ querySelectorAll: (selector) => selector === '[data-employee-picker]' ? [picker] : [], addEventListener() {} });
+    return { fields, consent, selected, input(value) { fields.nip.value = value; handlers.input(); } };
+}
+
+test('adding ordinary or pasted spaces to the same NIP preserves selected bank details', () => {
+    const state = nipPicker();
+    for (const value of ['19900101 202001 1 001', '19900101\u00a0202001\u200b1\ufeff001', '19900101\u00852020011001']) {
+        state.input(value);
+        assert.equal(state.fields.bank_account_number.value, 'stored');
+        assert.equal(state.fields.id.value, 'stored');
+        assert.equal(state.consent.checked, true);
+        assert.equal(state.selected.textContent, 'Pegawai tersimpan');
+    }
+});
+
+test('changing actual NIP digits still clears the previous identity and bank details', () => {
+    const state = nipPicker();
+    state.input('19910101 202001 1 002');
+    assert.equal(state.fields.id.value, '');
+    assert.equal(state.fields.bank_account_number.value, '');
+    assert.equal(state.consent.checked, false);
 });

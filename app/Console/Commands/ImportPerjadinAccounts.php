@@ -41,12 +41,12 @@ class ImportPerjadinAccounts extends Command
                     if (! $row['nip_is_text'] || ! preg_match('/^\d{18}$/D', $row['nip'])) {
                         continue;
                     }
-                    if (PerjadinEmployee::where('nip', $row['nip'])->exists()) {
+                    if (PerjadinEmployee::withTrashed()->where('nip', $row['nip'])->exists()) {
                         $counts['existing']++;
 
                         continue;
                     }
-                    if (PerjadinEmployee::where('bank_account_number', $row['bank_account_number'])->exists()) {
+                    if (PerjadinEmployee::withTrashed()->where('bank_account_number', $row['bank_account_number'])->exists()) {
                         throw new \RuntimeException('Rekening sudah tercatat untuk NIP lain pada '.$row['sheet'].' baris '.$row['row'].'.');
                     }
                     if (! $this->option('dry-run')) {

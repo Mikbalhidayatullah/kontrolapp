@@ -8,7 +8,7 @@
         @csrf
         <div class="grid gap-5 sm:grid-cols-2">
             <div><label for="name" class="text-sm font-medium">Nama Pegawai</label><input id="name" name="name" type="text" required maxlength="255" value="{{ $oldScalar('name') }}" class="{{ $inputClass }}" />@error('name')<p class="mt-1 text-sm text-rose-700">{{ $message }}</p>@enderror</div>
-            <div><label for="nip" class="text-sm font-medium">NIP</label><input id="nip" name="nip" type="text" inputmode="numeric" required pattern="[0-9]{18}" maxlength="18" value="{{ $oldScalar('nip') }}" class="{{ $inputClass }}" />@error('nip')<p class="mt-1 text-sm text-rose-700">{{ $message }}</p>@enderror</div>
+            <div><label for="nip" class="text-sm font-medium">NIP</label><input id="nip" name="nip" type="text" inputmode="numeric" required maxlength="64" value="{{ $oldScalar('nip') }}" class="{{ $inputClass }}" />@error('nip')<p class="mt-1 text-sm text-rose-700">{{ $message }}</p>@enderror</div>
         </div>
         <div><label for="institution" class="text-sm font-medium">Nama Instansi</label><input id="institution" name="institution" type="text" maxlength="255" value="{{ $oldScalar('institution') }}" class="{{ $inputClass }}" />@error('institution')<p class="mt-1 text-sm text-rose-700">{{ $message }}</p>@enderror</div>
         <div><label for="bank_account_name" class="text-sm font-medium">Nama Pemilik Rekening</label><input id="bank_account_name" name="bank_account_name" type="text" required maxlength="255" value="{{ $oldScalar('bank_account_name') }}" class="{{ $inputClass }}" />@error('bank_account_name')<p class="mt-1 text-sm text-rose-700">{{ $message }}</p>@enderror</div>

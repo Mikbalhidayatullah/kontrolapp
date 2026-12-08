@@ -76,16 +76,25 @@ class PerjadinBankConfirmationController extends Controller
                 }
                 $request->merge(['recipients' => $decoded]);
             }
+            $recipients = $request->input('recipients');
+            if (is_array($recipients)) {
+                foreach ($recipients as $key => $recipient) {
+                    if (is_array($recipient) && array_key_exists('nip', $recipient)) {
+                        $recipients[$key]['nip'] = PerjadinEmployeeService::normalizeNip($recipient['nip']);
+                    }
+                }
+                $request->merge(['recipients' => $recipients]);
+            }
             $data = $request->validate([
                 'confirmed' => ['accepted'],
                 'recipients' => ['required', 'array', 'size:'.$entries->count()],
                 'recipients.*' => ['required', 'array:employee_id,nip,bank_version,bank_account_name,bank_account_number,bank_name,link_confirmed'],
                 'recipients.*.employee_id' => ['nullable', 'integer', Rule::exists('perjadin_employees', 'id')],
-                'recipients.*.nip' => ['required', 'string', 'regex:/^\d{18}$/D'],
+                'recipients.*.nip' => ['nullable', 'string', 'regex:/^\d{18}$/D'],
                 'recipients.*.bank_version' => ['required', 'integer', 'min:0'],
-                'recipients.*.bank_account_name' => ['required', 'string', 'max:255'],
-                'recipients.*.bank_account_number' => ['required', 'string', 'regex:/^\d{6,34}$/D'],
-                'recipients.*.bank_name' => ['required', 'string', 'max:100'],
+                'recipients.*.bank_account_name' => ['nullable', 'string', 'max:255'],
+                'recipients.*.bank_account_number' => ['nullable', 'string', 'regex:/^\d{6,34}$/D'],
+                'recipients.*.bank_name' => ['nullable', 'string', 'max:100'],
                 'recipients.*.link_confirmed' => ['sometimes', 'accepted'],
             ], ['confirmed.accepted' => 'Setujui hasil pemeriksaan rekening sebelum mengunduh.', 'recipients.*.nip.regex' => 'NIP harus tepat 18 angka.', 'recipients.*.bank_account_number.regex' => 'Rekening harus berupa 6-34 angka tanpa spasi.']);
             foreach (array_keys($data['recipients']) as $key) {
@@ -101,6 +110,20 @@ class PerjadinBankConfirmationController extends Controller
             }
             $perNip = [];
             foreach ($data['recipients'] as $id => $recipient) {
+                if (! $this->bankFieldsAreBlank($recipient)) {
+                    $missing = [];
+                    foreach (['nip' => 'NIP', 'bank_account_name' => 'Nama pemilik rekening', 'bank_account_number' => 'Nomor rekening', 'bank_name' => 'Nama bank'] as $field => $label) {
+                        if (blank($recipient[$field] ?? null)) {
+                            $missing['recipients.'.$id.'.'.$field] = $label.' wajib diisi jika data rekening dimasukkan.';
+                        }
+                    }
+                    if ($missing !== []) {
+                        throw ValidationException::withMessages($missing);
+                    }
+                }
+                if (blank($recipient['nip'] ?? null)) {
+                    continue;
+                }
                 $signature = collect($recipient)->only(['employee_id', 'bank_version', ...PerjadinEmployeeService::BANK_FIELDS])->all();
                 if (isset($perNip[$recipient['nip']]) && $perNip[$recipient['nip']] !== $signature) {
                     throw ValidationException::withMessages(['recipients.'.$id.'.nip' => 'Pegawai yang sama memiliki isian rekening berbeda. Samakan seluruh isian penerimanya.']);
@@ -112,8 +135,28 @@ class PerjadinBankConfirmationController extends Controller
                 $this->checkFingerprint($groups, $snapshot);
                 $saved = [];
                 $service = app(PerjadinEmployeeService::class);
+                $identities = [];
                 foreach ($groups->flatMap(fn ($g) => $g['entries']) as $entry) {
                     $recipient = $data['recipients'][$entry->id];
+                    $blankBank = $this->bankFieldsAreBlank($recipient);
+                    $signature = $blankBank ? ['blank'] : collect($recipient)->only(['nip', ...PerjadinEmployeeService::BANK_FIELDS])->all();
+                    foreach ($service->bankIdentityKeys($entry, $recipient) as $key) {
+                        if (isset($identities[$key]) && $identities[$key] !== $signature) {
+                            throw ValidationException::withMessages(['recipients.'.$entry->id.'.nip' => 'Pegawai yang sama memiliki isian rekening berbeda. Samakan seluruh isian penerimanya.']);
+                        }
+                        $identities[$key] = $signature;
+                    }
+                    if ($blankBank && ! $service->canLeaveBankBlank($entry, $recipient)) {
+                        throw ValidationException::withMessages(['recipients.'.$entry->id.'.bank_account_name' => 'Rekening pegawai sudah tersimpan. Pilih rekening tersimpan atau lengkapi isian sebelum mengunduh.']);
+                    }
+                }
+                foreach ($groups->flatMap(fn ($g) => $g['entries']) as $entry) {
+                    $recipient = $data['recipients'][$entry->id];
+                    if ($this->bankFieldsAreBlank($recipient)) {
+                        $entry->setRelation('employee', null);
+
+                        continue;
+                    }
                     if (isset($saved[$recipient['nip']])) {
                         $recipient['bank_version'] = $saved[$recipient['nip']]->bank_version;
                     }
@@ -132,6 +175,11 @@ class PerjadinBankConfirmationController extends Controller
 
             return redirect()->route('perjadin-payments.index')->withErrors($e->errors());
         }
+    }
+
+    private function bankFieldsAreBlank(array $recipient): bool
+    {
+        return collect(PerjadinEmployeeService::BANK_FIELDS)->every(fn ($field) => blank($recipient[$field] ?? null));
     }
 
     private function snapshot(Request $request, string $token): array

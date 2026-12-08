@@ -16,6 +16,7 @@ export function initializeEmployeePickers(root = document) {
         let controller;
         const close = () => { results.hidden = true; search.setAttribute('aria-expanded', 'false'); };
         const field = (key) => picker.querySelector(`[data-employee-field="${key}"]`);
+        let previousNip = nipKey(field('nip')?.value ?? '');
         search.addEventListener('input', () => {
             clearTimeout(timer);
             controller?.abort();
@@ -43,6 +44,7 @@ export function initializeEmployeePickers(root = document) {
                                 if (input) input.value = employee[key] ?? (key === 'bank_version' ? 0 : '');
                             });
                             selected.textContent = `${employee.name} / ${employee.nip}`;
+                            previousNip = nipKey(field('nip')?.value ?? '');
                             const executor = document.getElementById(picker.dataset.executorTarget || '');
                             if (executor && !executor.value.trim()) executor.value = employee.name;
                             picker.querySelector('[data-employee-consent]').checked = false;
@@ -66,6 +68,9 @@ export function initializeEmployeePickers(root = document) {
             }, 250);
         });
         field('nip')?.addEventListener('input', () => {
+            const currentNip = nipKey(field('nip').value);
+            if (currentNip === previousNip) return;
+            previousNip = currentNip;
             clearEmployeeIdentity(field, picker.querySelector('[data-employee-consent]'));
             selected.textContent = '';
         });
@@ -76,6 +81,10 @@ export function initializeEmployeePickers(root = document) {
         picker.addEventListener('focusout', (event) => { if (!picker.contains(event.relatedTarget)) close(); });
         root.addEventListener('click', (event) => { if (!picker.contains(event.target)) close(); });
     });
+}
+
+function nipKey(value) {
+    return value.replace(/[\s\p{Z}\u0085\u200B\uFEFF]+/gu, '');
 }
 
 export function collectRecipientPayload(formData) {

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\PerjadinEmployee;
+use App\Models\PerjadinEntry;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -49,7 +50,7 @@ class EmployeeAccountDirectoryTest extends TestCase
     {
         $user = $this->user('bendahara');
         $employee = $this->employee();
-        $this->actingAs($user)->put(route('perjadin-employees.update', $employee), $this->payload() + ['name' => 'JANGAN DIUBAH', 'nip' => '198001012010011001'])
+        $this->actingAs($user)->put(route('perjadin-employees.update', $employee), $this->payload() + ['source' => 'JANGAN DIUBAH'])
             ->assertSessionHasNoErrors()->assertRedirect(route('perjadin-employees.edit', $employee));
         $fresh = $employee->fresh();
         $this->assertSame('Pegawai Contoh, SE', $fresh->name);
@@ -157,6 +158,36 @@ class EmployeeAccountDirectoryTest extends TestCase
             $this->post(route('perjadin-employees.store'), $this->newAccount())->assertForbidden();
         }
         $this->assertDatabaseCount('perjadin_employees', 0);
+    }
+
+    public function test_name_and_nip_can_be_corrected_and_audited_without_changing_old_perjadin(): void
+    {
+        $user = $this->user('bendahara');
+        $employee = $this->employee(['bank_confirmed_at' => now()]);
+        $entry = PerjadinEntry::unguarded(fn () => PerjadinEntry::create(['category' => 'Perjadin Luar Daerah', 'skpd_name' => 'Instansi Lama', 'executor_name' => $employee->name, 'employee_id' => $employee->id, 'employee_nip' => $employee->nip, 'position_name' => 'Staf', 'grade' => '3A', 'start_date' => '2026-12-01', 'end_date' => '2026-12-02', 'assignment_number' => 'ST-CONTOH', 'assignment_date' => '2026-12-01', 'destination_city' => 'Jakarta', 'grand_total' => 100000, 'created_by' => $user->id]));
+        $this->actingAs($user)->get(route('perjadin-employees.edit', $employee))->assertOk()->assertSee('name="name"', false)->assertSee('name="nip"', false);
+        $data = $employee->fresh()->only(['bank_version', 'bank_account_name', 'bank_account_number', 'bank_name']);
+        $this->put(route('perjadin-employees.update', $employee), $data + ['name' => 'Nama Dikoreksi, SE', 'nip' => '199101012020011002'])->assertSessionHasNoErrors();
+        $this->assertSame('Nama Dikoreksi, SE', $employee->fresh()->name);
+        $this->assertSame('199101012020011002', $employee->fresh()->nip);
+        $this->assertSame('PEMILIK CONTOH', $employee->fresh()->bank_account_name);
+        $this->assertSame(1, $employee->fresh()->bank_version);
+        $this->assertSame('199001012020011001', $entry->fresh()->employee_nip);
+        $this->assertSame('Pegawai Contoh, SE', $entry->fresh()->executor_name);
+        $this->assertSame($employee->id, $entry->fresh()->employee_id);
+        $audit = DB::table('perjadin_employee_bank_changes')->first();
+        $this->assertSame('199001012020011001', json_decode($audit->before, true)['nip']);
+        $this->assertSame('199101012020011002', json_decode($audit->after, true)['nip']);
+    }
+
+    public function test_identity_correction_rejects_duplicate_or_malformed_nip(): void
+    {
+        $employee = $this->employee();
+        $other = $this->employee(['nip' => '199101012020011002']);
+        $this->actingAs($this->user())->put(route('perjadin-employees.update', $employee), $this->payload() + ['name' => 'Nama Baru', 'nip' => $other->nip])->assertSessionHasErrors('nip');
+        $this->put(route('perjadin-employees.update', $employee), $this->payload() + ['name' => ['invalid'], 'nip' => '123'])->assertSessionHasErrors(['name', 'nip']);
+        $this->assertSame('Pegawai Contoh, SE', $employee->fresh()->name);
+        $this->assertDatabaseCount('perjadin_employee_bank_changes', 0);
     }
 
     private function newAccount(): array
