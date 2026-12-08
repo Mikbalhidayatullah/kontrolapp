@@ -80,16 +80,16 @@
     }
 @endphp
 
-<nav data-app-navbar class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/95 text-white backdrop-blur">
+<nav data-app-navbar class="sticky top-0 z-40 border-b border-white/10 bg-slate-950 text-white">
     <div class="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
-        <div data-nav-header class="flex min-h-18 items-center justify-between gap-4 py-3">
+        <div data-nav-header class="flex min-h-16 items-center justify-between gap-4 py-2">
             <div class="flex min-w-0 items-center gap-4">
                 <a href="/dasborapp" class="flex min-w-0 items-center gap-3">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 via-cyan-300 to-emerald-300 text-sm font-black text-slate-950 shadow-lg shadow-cyan-500/20">
+                    <div class="workspace-brand-mark">
                         KA
                     </div>
                     <div class="navbar-brand-copy min-w-0">
-                        <p class="truncate text-sm font-semibold tracking-[0.24em] text-sky-200 uppercase">Kontrol App</p>
+                        <p class="truncate text-sm font-semibold text-white">Kontrol App</p>
                         <p class="truncate text-xs text-slate-400">Kontrol dana harian dan saving</p>
                     </div>
                 </a>

@@ -53,7 +53,7 @@
         $destinationLabel = $entry->destination_city ?: $entry->destination_regency ?: '-';
     @endphp
 
-    <div class="space-y-6">
+    <div class="ui-detail space-y-6">
         <section data-no-print class="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
             <div class="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -93,34 +93,34 @@
             </div>
 
             <div class="mt-6 grid gap-4 lg:grid-cols-6">
-                <article class="rounded-3xl border border-slate-200 bg-slate-50/70 p-5">
+                <x-ui.panel tag="article" data-summary-tone="finance">
                     <p class="text-sm font-medium text-slate-500">Grand Total</p>
                     <p class="mt-2 text-2xl font-semibold text-slate-900">Rp {{ number_format($entry->grand_total, 0, ',', '.') }}</p>
-                </article>
-                <article class="rounded-3xl border border-emerald-200 bg-emerald-50/70 p-5">
+                </x-ui.panel>
+                <x-ui.panel tag="article" data-summary-tone="source">
                     <p class="text-sm font-medium text-emerald-700">Pendanaan</p>
                     <p class="mt-2 text-lg font-semibold text-slate-900">{{ $entry->funding_category ?: '-' }}</p>
-                </article>
-                <article class="rounded-3xl border border-slate-200 bg-slate-50/70 p-5">
+                </x-ui.panel>
+                <x-ui.panel tag="article" data-summary-tone="info">
                     <p class="text-sm font-medium text-slate-500">No Surat Tugas</p>
                     <p class="mt-2 text-lg font-semibold text-slate-900">{{ $entry->assignment_number }}</p>
-                </article>
-                <article class="rounded-3xl border border-slate-200 bg-slate-50/70 p-5">
+                </x-ui.panel>
+                <x-ui.panel tag="article" data-summary-tone="context">
                     <p class="text-sm font-medium text-slate-500">Periode</p>
                     <p class="mt-2 text-lg font-semibold text-slate-900">{{ optional($entry->start_date)->translatedFormat('d M Y') }} - {{ optional($entry->end_date)->translatedFormat('d M Y') }}</p>
-                </article>
-                <article class="rounded-3xl border border-slate-200 bg-slate-50/70 p-5">
+                </x-ui.panel>
+                <x-ui.panel tag="article" data-summary-tone="history">
                     <p class="text-sm font-medium text-slate-500">Tujuan</p>
                     <p class="mt-2 text-lg font-semibold text-slate-900">{{ $destinationLabel }}</p>
-                </article>
-                <article class="rounded-3xl border border-sky-200 bg-sky-50/70 p-5 lg:col-span-2">
+                </x-ui.panel>
+                <x-ui.panel tag="article" data-summary-tone="info" class="lg:col-span-2">
                     <p class="text-sm font-medium text-sky-700">Tujuan / Kegiatan Surat Tugas</p>
                     <p class="mt-2 text-sm font-semibold leading-6 text-slate-900">{{ $assignmentPurpose ?: '-' }}</p>
-                </article>
-                <article class="rounded-3xl border {{ $entry->missingProofCount() > 0 ? 'border-amber-200 bg-amber-50/70' : 'border-emerald-200 bg-emerald-50/70' }} p-5">
+                </x-ui.panel>
+                <x-ui.panel tag="article" :data-summary-tone="$entry->missingProofCount() > 0 ? 'finance' : 'success'">
                     <p class="text-sm font-medium {{ $entry->missingProofCount() > 0 ? 'text-amber-700' : 'text-emerald-700' }}">Bukti Kurang</p>
                     <p class="mt-2 text-2xl font-semibold text-slate-900">{{ $entry->missingProofCount() }}</p>
-                </article>
+                </x-ui.panel>
             </div>
         </section>
 
@@ -148,7 +148,7 @@
         </section>
         <section class="grid gap-6 xl:grid-cols-2">
             <article data-print-section class="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
-                <p class="text-sm font-medium text-sky-600">01 Informasi Umum</p>
+                <p data-form-heading data-summary-tone="info" class="text-sm font-medium text-sky-600">01 Informasi Umum</p>
                 <div class="mt-5 grid gap-4 sm:grid-cols-2">
                     <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
                         <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Nama SKPD</p>
@@ -191,7 +191,7 @@
             </article>
 
             <article data-print-section class="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
-                <p class="text-sm font-medium text-sky-600">02 Jangka Waktu Surat Perintah Tugas</p>
+                <p data-form-heading data-summary-tone="finance" class="text-sm font-medium text-sky-600">02 Jangka Waktu Surat Perintah Tugas</p>
                 <div class="mt-5 grid gap-4 sm:grid-cols-2">
                     <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
                         <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Dari</p>
@@ -257,7 +257,7 @@
         </section>
 
         <section data-print-section class="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
-            <p class="text-sm font-medium text-sky-600">03 Bukti Sesuai SPPD</p>
+            <p data-form-heading data-summary-tone="success" class="text-sm font-medium text-sky-600">03 Bukti Sesuai SPPD</p>
             <div class="mt-5 grid gap-5 xl:grid-cols-2">
                 @foreach ($costGroups as $group)
                     <article class="rounded-3xl border {{ $group['enabled'] ? 'border-slate-200 bg-slate-50/70' : 'border-dashed border-slate-200 bg-white' }} p-5">
@@ -286,7 +286,7 @@
         </section>
 
         <section data-print-section class="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
-            <p class="text-sm font-medium text-sky-600">04 Dokumentasi</p>
+            <p data-form-heading data-summary-tone="history" class="text-sm font-medium text-sky-600">04 Dokumentasi</p>
             <div class="mt-5 grid gap-4 md:grid-cols-3">
                 <article class="rounded-3xl border border-slate-200 bg-slate-50/70 p-5">
                     <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Foto Kegiatan</p>

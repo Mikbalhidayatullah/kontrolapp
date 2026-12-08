@@ -1,0 +1,141 @@
+@media screen {
+    .app-shell {
+        --workspace-border: #d4d4d4;
+        --workspace-control-border: #b8b8b8;
+        --workspace-motion-ease: cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .app-shell main :is(button, a[class*="rounded-"], summary[class*="rounded-"]):not(.absolute) {
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease,
+            box-shadow 160ms ease, translate 120ms var(--workspace-motion-ease);
+    }
+
+    .app-shell main :is(button, a, summary)[class*="border-slate-"]:not(.absolute):not(.text-white) {
+        border-color: var(--workspace-control-border);
+    }
+
+    .app-shell main :is(button, a)[class~="bg-blue-600"],
+    .app-shell main :is(button, a)[class~="bg-slate-900"] {
+        box-shadow: 0 1px 2px rgb(0 0 0 / 14%), 0 2px 4px rgb(29 78 216 / 10%);
+    }
+
+    .app-shell main :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+        transition: border-color 140ms ease, outline-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .app-shell main :is(button, a, summary, input, select, textarea):focus-visible {
+        outline: 2px solid var(--workspace-primary);
+        outline-offset: 3px;
+    }
+
+    .app-shell main :is(button, a[class*="rounded-"], summary[class*="rounded-"]):not(.absolute):not(:disabled):active {
+        box-shadow: none;
+    }
+
+    .app-shell main button:disabled { translate: none; box-shadow: none; }
+
+    .app-shell main :is(fieldset, article[data-group]) {
+        border-color: #c7c7c7;
+    }
+
+    .app-shell main details[data-dropdown] > [class*="absolute"],
+    .app-shell main [data-receipt-filter-suggestions] {
+        border-color: #c7c7c7;
+        box-shadow: 0 12px 28px rgb(0 0 0 / 12%), 0 2px 6px rgb(0 0 0 / 6%);
+    }
+
+    .app-shell dialog {
+        margin: auto;
+        width: calc(100% - 32px);
+        max-height: calc(100dvh - 32px);
+        border-color: #c7c7c7;
+        border-radius: 8px;
+        background: #fff;
+        color: var(--workspace-ink);
+        box-shadow: 0 24px 64px rgb(0 0 0 / 24%), 0 4px 12px rgb(0 0 0 / 12%);
+        opacity: 0;
+        translate: 0 8px;
+        transition: opacity 180ms var(--workspace-motion-ease), translate 180ms var(--workspace-motion-ease),
+            display 180ms allow-discrete, overlay 180ms allow-discrete;
+    }
+
+    .app-shell dialog[open] { opacity: 1; translate: 0 0; }
+    .app-shell dialog::backdrop {
+        background: rgb(23 23 23 / 52%);
+        opacity: 0;
+        transition: opacity 180ms ease, display 180ms allow-discrete, overlay 180ms allow-discrete;
+    }
+    .app-shell dialog[open]::backdrop { opacity: 1; }
+
+    .app-shell [data-validation-summary-modal] {
+        opacity: 1;
+        transition: opacity 180ms ease, display 180ms allow-discrete;
+    }
+    .app-shell [data-validation-summary-modal].hidden { opacity: 0; }
+    .app-shell [data-validation-summary-modal] > .relative {
+        border-radius: 8px;
+        box-shadow: 0 24px 64px rgb(0 0 0 / 24%);
+        translate: 0 0;
+        transition: translate 180ms var(--workspace-motion-ease);
+    }
+    .app-shell [data-validation-summary-modal].hidden > .relative { translate: 0 8px; }
+
+    @starting-style {
+        .app-shell dialog[open] { opacity: 0; translate: 0 8px; }
+        .app-shell dialog[open]::backdrop { opacity: 0; }
+        .app-shell [data-validation-summary-modal]:not(.hidden) { opacity: 0; }
+        .app-shell [data-validation-summary-modal]:not(.hidden) > .relative { translate: 0 8px; }
+    }
+
+    /* Opacity only: fixed dialogs and sticky columns keep their existing containing blocks. */
+    .app-shell [data-page-content] > div {
+        animation: workspace-content-enter 180ms ease-out;
+    }
+    @keyframes workspace-content-enter {
+        from { opacity: 0.7; }
+        to { opacity: 1; }
+    }
+
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 140ms; }
+
+    @media (hover: hover) {
+        .app-shell main :is(button, a[class*="rounded-"], summary[class*="rounded-"]):not(.absolute):not(:disabled):hover {
+            box-shadow: 0 3px 8px rgb(0 0 0 / 12%);
+        }
+        .app-shell main :is(button, a, summary)[class*="border-slate-"]:not(.absolute):not(.text-white):hover {
+            border-color: #8c8c8c;
+            background-color: #f0f0f0;
+        }
+        .app-shell main :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(:disabled):not(:focus-visible):hover {
+            border-color: #949494;
+        }
+        .app-shell main :is(button, a[class*="rounded-"], summary[class*="rounded-"]):not(.absolute):not(:disabled):active {
+            box-shadow: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        @media (hover: hover) {
+            .app-shell main :is(button, a[class*="rounded-"], summary[class*="rounded-"]):not(.absolute):not(:disabled):hover {
+                translate: 0 -1px;
+            }
+        }
+        .app-shell main :is(button, a[class*="rounded-"], summary[class*="rounded-"]):not(.absolute):not(:disabled):active {
+            translate: 0 1px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .app-shell main :is(button, a[class*="rounded-"], summary[class*="rounded-"]):not(.absolute),
+        .app-shell main :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+        .app-shell dialog, .app-shell dialog::backdrop,
+        .app-shell [data-validation-summary-modal], .app-shell [data-validation-summary-modal] > .relative {
+            transition: none;
+            translate: none;
+        }
+        .app-shell [data-page-content] > div { animation: none; }
+        @view-transition { navigation: none; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+    }
+}

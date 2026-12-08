@@ -46,7 +46,7 @@
                 <section data-sbu-form-panel="transport_local" class="space-y-6 {{ $selectedType === 'transport_local' ? '' : 'hidden' }}">
                     <div class="rounded-3xl border border-slate-200 bg-white p-5">
                         <p class="text-sm font-medium text-sky-600">Transport Lokal</p>
-                        <h3 class="mt-1 text-lg font-semibold text-slate-900">Acuan rute transport lokal dalam daerah</h3>
+                        <h3 data-form-heading data-summary-tone="source" class="mt-1 text-lg font-semibold text-slate-900">Acuan rute transport lokal dalam daerah</h3>
                     </div>
 
                     <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
@@ -106,7 +106,7 @@
                 <section data-sbu-form-panel="transport_taxi" class="space-y-6 {{ $selectedType === 'transport_taxi' ? '' : 'hidden' }}">
                         <div class="rounded-3xl border border-slate-200 bg-white p-5">
                             <p class="text-sm font-medium text-sky-600">Taksi Bandara</p>
-                            <h3 class="mt-1 text-lg font-semibold text-slate-900">Acuan biaya maksimal transport taksi bandara</h3>
+                            <h3 data-form-heading data-summary-tone="finance" class="mt-1 text-lg font-semibold text-slate-900">Acuan biaya maksimal transport taksi bandara</h3>
                         </div>
                         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
                             <div>
@@ -150,7 +150,7 @@
                     <section data-sbu-form-panel="flight_ticket" class="space-y-6 {{ $selectedType === 'flight_ticket' ? '' : 'hidden' }}">
                         <div class="rounded-3xl border border-slate-200 bg-white p-5">
                             <p class="text-sm font-medium text-sky-600">Tiket Pesawat</p>
-                            <h3 class="mt-1 text-lg font-semibold text-slate-900">Acuan tiket pesawat perjalanan dinas</h3>
+                            <h3 data-form-heading data-summary-tone="info" class="mt-1 text-lg font-semibold text-slate-900">Acuan tiket pesawat perjalanan dinas</h3>
                         </div>
                         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
                             <div class="xl:col-span-2">
@@ -185,7 +185,7 @@
                     <section data-sbu-form-panel="lodging_regional" class="space-y-6 {{ $selectedType === 'lodging_regional' ? '' : 'hidden' }}">
                         <div class="rounded-3xl border border-slate-200 bg-white p-5">
                             <p class="text-sm font-medium text-sky-600">Penginapan Dalam Daerah</p>
-                            <h3 class="mt-1 text-lg font-semibold text-slate-900">Acuan penginapan wilayah Maluku Utara</h3>
+                            <h3 data-form-heading data-summary-tone="history" class="mt-1 text-lg font-semibold text-slate-900">Acuan penginapan wilayah Maluku Utara</h3>
                         </div>
                         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
                             <div class="xl:col-span-2"><label for="region_name" class="block text-sm font-medium text-slate-700">Wilayah</label><input id="region_name" name="region_name" type="text" value="{{ old('region_name', $selectedType === 'lodging_regional' && $isEdit ? $entry->region_name : '') }}" class="mt-2 block w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm uppercase text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100" /></div>
@@ -202,7 +202,7 @@
                     <section data-sbu-form-panel="lodging_national" class="space-y-6 {{ $selectedType === 'lodging_national' ? '' : 'hidden' }}">
                         <div class="rounded-3xl border border-slate-200 bg-white p-5">
                             <p class="text-sm font-medium text-sky-600">Penginapan Luar Daerah</p>
-                            <h3 class="mt-1 text-lg font-semibold text-slate-900">Acuan penginapan nasional</h3>
+                            <h3 data-form-heading data-summary-tone="history" class="mt-1 text-lg font-semibold text-slate-900">Acuan penginapan nasional</h3>
                         </div>
                         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
                             <div class="xl:col-span-2"><label for="province_name" class="block text-sm font-medium text-slate-700">Provinsi</label><input id="province_name" name="province_name" type="text" value="{{ old('province_name', $selectedType === 'lodging_national' && $isEdit ? $entry->province_name : '') }}" class="mt-2 block w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm uppercase text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100" /></div>
@@ -219,7 +219,7 @@
                     <section data-sbu-form-panel="representation" class="space-y-6 {{ $selectedType === 'representation' ? '' : 'hidden' }}">
                         <div class="rounded-3xl border border-slate-200 bg-white p-5">
                             <p class="text-sm font-medium text-sky-600">Uang Representasi</p>
-                            <h3 class="mt-1 text-lg font-semibold text-slate-900">Acuan uang representasi perjalanan dinas</h3>
+                            <h3 data-form-heading data-summary-tone="success" class="mt-1 text-lg font-semibold text-slate-900">Acuan uang representasi perjalanan dinas</h3>
                         </div>
                         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
                             <div class="xl:col-span-2"><label for="position_group" class="block text-sm font-medium text-slate-700">Kelompok Jabatan</label><input id="position_group" name="position_group" type="text" value="{{ old('position_group', $selectedType === 'representation' && $isEdit ? $entry->position_group : '') }}" class="mt-2 block w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm uppercase text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100" /></div>
@@ -234,7 +234,7 @@
                     <section data-sbu-form-panel="daily_allowance" class="space-y-6 {{ $selectedType === 'daily_allowance' ? '' : 'hidden' }}">
                         <div class="rounded-3xl border border-slate-200 bg-white p-5">
                             <p class="text-sm font-medium text-sky-600">Uang Harian</p>
-                            <h3 class="mt-1 text-lg font-semibold text-slate-900">Acuan uang harian perjalanan dinas</h3>
+                            <h3 data-form-heading data-summary-tone="finance" class="mt-1 text-lg font-semibold text-slate-900">Acuan uang harian perjalanan dinas</h3>
                         </div>
                         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
                             <div class="xl:col-span-2"><label for="daily_province_name" class="block text-sm font-medium text-slate-700">Provinsi</label><input id="daily_province_name" name="province_name" type="text" value="{{ old('province_name', $selectedType === 'daily_allowance' && $isEdit ? $entry->province_name : '') }}" class="mt-2 block w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm uppercase text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100" /></div>

@@ -5,11 +5,11 @@
         $oldScalar = function ($key, $default) { $value = old($key, $default); return is_scalar($value) ? (string) $value : ''; };
     @endphp
     <div class="mx-auto max-w-3xl space-y-7">
-        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-5">
+        <div data-form-heading data-summary-tone="info" class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-5">
             <div><h2 class="break-words text-xl font-semibold">{{ $employee->name }}</h2><p class="mt-2 text-sm text-slate-600">NIP {{ $employee->nip }}</p><p class="mt-1 text-sm text-slate-500">{{ $employee->institution ?: '-' }}</p></div>
             <a href="{{ route('perjadin-employees.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm">Kembali ke Daftar</a>
         </div>
-        <form method="POST" action="{{ route('perjadin-employees.update', $employee) }}" class="space-y-5">
+        <form data-form-heading data-summary-tone="finance" method="POST" action="{{ route('perjadin-employees.update', $employee) }}" class="space-y-5">
             @csrf
             @method('PUT')
             <input type="hidden" name="bank_version" value="{{ $oldScalar('bank_version', $employee->bank_version) }}" />

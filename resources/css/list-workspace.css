@@ -1,0 +1,152 @@
+@media screen {
+    .app-shell main :is(button, a[class*="rounded-"], .workspace-action-more):not(.hidden):not([hidden]) {
+        min-height: 40px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 20px;
+        letter-spacing: 0;
+        text-decoration: none;
+    }
+    .app-shell main :is(button, a[class*="rounded-"]):not(.hidden):not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 12px;
+    }
+
+    .app-shell main :is(button, a)[class*="bg-slate-900"],
+    .app-shell main :is(button, a)[class*="bg-blue-600"] {
+        border: 1px solid #1d4ed8;
+        background-color: #1d4ed8;
+        color: #fff;
+    }
+
+    .app-shell main :is(button, a)[class*="bg-slate-900"]:hover,
+    .app-shell main :is(button, a)[class*="bg-blue-600"]:hover {
+        border-color: #1e40af;
+        background-color: #1e40af;
+    }
+
+    .app-shell main :is(button, a, summary):focus-visible {
+        outline: 2px solid #0284c7;
+        outline-offset: 2px;
+    }
+
+    .app-shell main :is(button, a)[class*="border-emerald-200"],
+    .app-shell main summary[class*="border-emerald-200"] {
+        border-color: #a7d7c5;
+        background-color: #edf8f3;
+        color: #17634b;
+    }
+
+    .app-shell main button:disabled { cursor: not-allowed; opacity: 0.55; }
+    .app-shell main :is(button, a)[class*="border-rose-200"] { color: #b4233a; }
+    .app-shell main :is(button, a)[class*="border-sky-200"] { color: #1d4ed8; }
+
+    .app-shell main .workspace-filter {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        margin: 0;
+    }
+    .app-shell main .workspace-filter > :is(input, select) { max-width: 100%; min-width: 0; }
+    .app-shell main .workspace-filter > select { flex-shrink: 0; white-space: nowrap; }
+    .app-shell main .workspace-filter > input:not([type="hidden"]) { flex: 1 1 220px; }
+
+    .app-shell main table { line-height: 1.55; }
+    .app-shell main table:not(.lrfk-table) :is(th, td) { padding: 12px 14px; }
+    .app-shell main table th { white-space: nowrap; }
+    .app-shell main table td { vertical-align: top; }
+    .app-shell main table:not(.lrfk-table) tbody tr:hover { background-color: #fafafa; }
+    .app-shell main table:not(.lrfk-table) :is(th, td).text-right { white-space: nowrap; }
+    .app-shell main .workspace-money { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .app-shell [data-page-content] > div > section + section,
+    .app-shell main .perjadin-category + .perjadin-category {
+        --workspace-section-divider: 1px solid var(--workspace-border);
+        --workspace-section-padding: 24px;
+        border-top: var(--workspace-section-divider);
+        padding-top: var(--workspace-section-padding);
+    }
+
+    .app-shell main .perjadin-summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        padding: 0;
+    }
+    .perjadin-summary > div {
+        min-width: 0;
+        padding: 14px 16px;
+        border: 1px solid var(--workspace-border);
+        border-radius: 8px;
+        background: #fff;
+    }
+    .perjadin-summary dt { color: var(--workspace-muted); font-size: 12px; line-height: 18px; }
+    .perjadin-summary dd { margin-top: 6px; font-size: 22px; font-weight: 600; line-height: 28px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .perjadin-summary dd span { display: block; color: var(--workspace-muted); font-size: 12px; font-weight: 400; line-height: 18px; }
+    .perjadin-toolbar-layout { display: grid; gap: 12px; }
+    .app-shell main .perjadin-toolbar {
+        background: #fff;
+        border-block: 1px solid var(--workspace-border);
+        padding: 16px;
+    }
+    .perjadin-controls { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px; }
+    .app-shell main .perjadin-filter { flex: 1 1 650px; }
+    .app-shell main .perjadin-filter > input { flex-basis: 200px; }
+    .perjadin-export-actions { display: flex; align-items: start; gap: 8px; }
+    .perjadin-export-details { position: relative; z-index: 20; }
+    .perjadin-export-dropdown { position: absolute; top: 100%; right: 0; width: 320px; max-width: calc(100vw - 32px); max-height: min(620px, 70vh); overflow-y: auto; }
+    .perjadin-export-dropdown > details > summary { min-height: 40px; }
+    .perjadin-category { min-width: 0; }
+    .perjadin-category-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; padding: 12px 14px; border-bottom: 1px solid var(--workspace-border); background: #fff; }
+    .perjadin-category-totals { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; font-size: 12px; color: var(--workspace-muted); }
+    .perjadin-category-totals strong { color: var(--workspace-ink); font-size: 14px; font-variant-numeric: tabular-nums; }
+    .app-shell main .perjadin-category > .mt-5 { margin-top: 0; }
+    .app-shell main .perjadin-table { min-width: 1360px; }
+    .perjadin-table th:nth-child(1) { min-width: 180px; }
+    .perjadin-table th:nth-child(2) { min-width: 160px; }
+    .perjadin-table th:nth-child(3) { min-width: 85px; }
+    .perjadin-table th:nth-child(4) { min-width: 125px; }
+    .perjadin-table th:nth-child(5) { min-width: 180px; }
+    .perjadin-table th:nth-child(6) { min-width: 145px; }
+    .perjadin-table th:nth-child(7) { min-width: 120px; }
+    .perjadin-table th:nth-child(8) { min-width: 110px; }
+    .perjadin-table th:nth-child(9) { min-width: 135px; }
+    .perjadin-table th:nth-child(10) { min-width: 150px; }
+    .perjadin-table td:nth-child(4), .perjadin-table td:nth-child(2) > p:nth-child(2) { white-space: nowrap; }
+    .perjadin-costs { font-size: 13px; line-height: 1.6; }
+    .workspace-row-actions { display: flex; flex-wrap: wrap; gap: 6px; min-width: 120px; }
+    .workspace-row-actions > details { flex-basis: 100%; }
+    .workspace-action-more { display: list-item; width: fit-content; padding: 8px 10px; color: var(--workspace-muted); cursor: pointer; }
+    .workspace-row-menu { display: grid; gap: 6px; padding: 6px 0; }
+    .app-shell main .workspace-row-menu button { width: 100%; justify-content: flex-start; text-align: left; }
+    .workspace-danger-row { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--workspace-border); }
+
+    @media (max-width: 639px) {
+        .app-shell [data-page-content] > div > section + section,
+        .app-shell main .perjadin-category + .perjadin-category { --workspace-section-padding: 20px; }
+        .app-shell main :is(button, a[class*="rounded-"], .workspace-action-more):not(.hidden):not([hidden]) { min-height: 44px; }
+        .app-shell main .workspace-filter > select { flex: 1 1 auto; }
+        .app-shell main .workspace-filter > input:not([type="hidden"]) { flex-basis: 100%; width: 100%; }
+        .app-shell main .perjadin-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; padding-top: 0; }
+        .perjadin-summary > div { padding: 12px; }
+        .perjadin-summary dd { font-size: 16px; line-height: 23px; }
+        .app-shell main .perjadin-toolbar { padding: 14px 12px; }
+        .app-shell main .perjadin-controls { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+        .app-shell main .perjadin-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .app-shell main .perjadin-filter > :is(#category, input, a) { grid-column: 1 / -1; width: 100%; }
+        .perjadin-export-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .perjadin-export-summary, .perjadin-add-button { width: 100%; padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+        .perjadin-export-details[open], .perjadin-export-actions:has(> details[open]) > .perjadin-add-button { grid-column: 1 / -1; }
+        .perjadin-export-dropdown { position: static; width: 100%; max-height: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .app-shell main :is(button, a[class*="rounded-"], .workspace-action-more) { transition: none; }
+    }
+}

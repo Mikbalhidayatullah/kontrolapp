@@ -9,13 +9,13 @@
                     <h2 class="mt-1 text-xl font-semibold text-slate-900">Dana saving per bulan</h2>
                     <p class="mt-1 text-sm text-slate-500">Rekap dan histori penambahan saving akan mengikuti bulan dan tahun yang dipilih.</p>
                 </div>
-                <form method="GET" action="{{ route('dana-saving.index') }}" data-auto-submit-filter class="grid gap-3 sm:grid-cols-[minmax(0,220px)_minmax(0,180px)]">
-                    <select name="month" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
+                <form method="GET" action="{{ route('dana-saving.index') }}" data-auto-submit-filter class="workspace-filter">
+                    <select name="month" aria-label="Bulan saving" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
                         @foreach ($monthOptions as $option)
                             <option value="{{ $option['value'] }}" @selected($currentPeriod['month'] === $option['value'])>{{ $option['label'] }}</option>
                         @endforeach
                     </select>
-                    <select name="year" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
+                    <select name="year" aria-label="Tahun saving" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
                         @foreach ($yearOptions as $yearOption)
                             <option value="{{ $yearOption }}" @selected($currentPeriod['year'] === $yearOption)>{{ $yearOption }}</option>
                         @endforeach
@@ -25,39 +25,39 @@
         </section>
 
         <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            <x-ui.panel tag="article" data-summary-tone="context">
                 <p class="text-sm font-medium text-slate-500">Periode Aktif</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $periodLabel }}</p>
                 <p class="mt-2 text-sm text-slate-500">Periode saving yang sedang dipakai dashboard.</p>
-            </article>
-            <article class="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="finance">
                 <p class="text-sm font-medium text-emerald-700">Total Dana Saving</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">Rp {{ number_format($summary['total'], 0, ',', '.') }}</p>
                 <p class="mt-2 text-sm text-slate-500">Akumulasi nominal saving aktif.</p>
-            </article>
-            <article class="rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 to-white p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="info">
                 <p class="text-sm font-medium text-sky-700">Riwayat Penambahan</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $summary['count'] }}</p>
                 <p class="mt-2 text-sm text-slate-500">Total baris penambahan saving yang tersimpan.</p>
-            </article>
-            <article class="rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="source">
                 <p class="text-sm font-medium text-amber-700">Sumber Saving Aktif</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $summary['activeSources'] }}</p>
                 <p class="mt-2 text-sm text-slate-500">Jumlah sumber saving aktif pada periode ini.</p>
-            </article>
+            </x-ui.panel>
         </section>
 
         <section class="grid gap-4 md:grid-cols-2">
-            <article class="rounded-3xl border border-rose-200 bg-gradient-to-br from-rose-50 to-white p-5 shadow-sm">
+            <x-ui.panel tag="article" data-summary-tone="expense">
                 <p class="text-sm font-medium text-rose-700">Total Pengurangan Saving</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">Rp {{ number_format($summary['reductionTotal'], 0, ',', '.') }}</p>
                 <p class="mt-2 text-sm text-slate-500">{{ $summary['reductionCount'] }} baris pengurangan tersimpan. Angka ini tidak mengubah hitungan dashboard.</p>
-            </article>
-            <article class="rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-50 to-white p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="history">
                 <p class="text-sm font-medium text-violet-700">Sisa Kewajiban Bayar Balik</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">Rp {{ number_format($summary['remainingReimbursement'], 0, ',', '.') }}</p>
                 <p class="mt-2 text-sm text-slate-500">Menggambarkan saving pribadi yang masih perlu dibayarkan kembali pada periode ini.</p>
-            </article>
+            </x-ui.panel>
         </section>
 
         <section class="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
@@ -108,8 +108,8 @@
 
             <div class="mt-8 overflow-hidden rounded-3xl border border-slate-200">
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-slate-950 text-left text-slate-200">
+                    <x-ui.table>
+                        <x-slot:head>
                             <tr>
                                 <th class="px-5 py-4 font-medium">Tanggal Input</th>
                                 <th class="px-5 py-4 font-medium">Posisi Dashboard</th>
@@ -119,8 +119,7 @@
                                 <th class="px-5 py-4 font-medium">Status</th>
                                 <th class="px-5 py-4 font-medium">Aksi</th>
                             </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100 bg-white">
+                        </x-slot:head>
                             @forelse ($allocationRows as $row)
                                 <tr class="align-top transition hover:bg-slate-50/80">
                                     <td class="px-5 py-4 text-slate-600">{{ $row['type'] === 'carry_over' ? '-' : optional($row['created_at'])->format('d M Y H:i') }}</td>
@@ -162,8 +161,7 @@
                                     </td>
                                 </tr>
                             @endforelse
-                        </tbody>
-                    </table>
+                        </x-ui.table>
                 </div>
             </div>
         </section>
@@ -183,8 +181,8 @@
 
             <div class="mt-6 overflow-hidden rounded-3xl border border-slate-200">
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-slate-950 text-left text-slate-200">
+                    <x-ui.table>
+                        <x-slot:head>
                             <tr>
                                 <th class="px-5 py-4 font-medium">Tanggal</th>
                                 <th class="px-5 py-4 font-medium">Sumber Dana Saving</th>
@@ -193,8 +191,7 @@
                                 <th class="px-5 py-4 font-medium">Catatan</th>
                                 <th class="px-5 py-4 font-medium">Aksi</th>
                             </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100 bg-white">
+                        </x-slot:head>
                             @forelse ($reductions as $reduction)
                                 <tr class="align-top transition hover:bg-slate-50/80">
                                     <td class="px-5 py-4 text-slate-600">{{ optional($reduction->reduction_date)->format('d M Y') }}</td>
@@ -224,8 +221,7 @@
                                     </td>
                                 </tr>
                             @endforelse
-                        </tbody>
-                    </table>
+                        </x-ui.table>
                 </div>
             </div>
         </section>

@@ -1,102 +1,40 @@
 <x-layout>
     <x-slot:title>{{ $title }}</x-slot:title>
 
-    <style>
-        @media (max-width: 639px) {
-            .perjadin-export-actions {
-                align-items: stretch;
-                display: grid;
-                grid-template-columns: minmax(0, 1fr);
-                width: 100%;
-            }
+    <div class="perjadin-page space-y-5">
+        <dl data-list-summary class="perjadin-summary">
+            <div data-summary-tone="info"><dt>Total Dokumen</dt><dd>{{ $summary['totalCount'] }}</dd></div>
+            <div data-summary-tone="finance"><dt>Total Nominal</dt><dd>Rp {{ number_format($summary['totalGrandTotal'], 0, ',', '.') }}</dd></div>
+            <div data-summary-tone="success"><dt>Dokumen Lengkap</dt><dd>{{ $summary['completeDocuments'] }}</dd></div>
+            <div data-summary-tone="history"><dt>Perjadin Terbayarkan</dt><dd>{{ $summary['paidCount'] }} <span>Rp {{ number_format($summary['paidGrandTotal'], 0, ',', '.') }}</span></dd></div>
+        </dl>
 
-            .perjadin-export-details,
-            .perjadin-export-summary,
-            .perjadin-add-button,
-            .perjadin-export-dropdown {
-                box-sizing: border-box;
-                width: 100% !important;
-                max-width: 100%;
-            }
-
-            .perjadin-export-dropdown {
-                position: static !important;
-            }
-        }
-
-        @media (min-width: 640px) {
-            .perjadin-export-actions {
-                align-items: flex-start;
-                display: flex;
-                justify-content: flex-end;
-            }
-
-            .perjadin-export-details,
-            .perjadin-export-summary,
-            .perjadin-add-button {
-                width: auto !important;
-            }
-
-            .perjadin-export-dropdown {
-                position: absolute !important;
-                right: 0;
-                top: 100%;
-                width: 20rem !important;
-            }
-        }
-    </style>
-
-    <div class="space-y-6">
-        <section class="grid gap-4 lg:grid-cols-4">
-            <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p class="text-sm font-medium text-slate-500">Total Dokumen</p>
-                <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $summary['totalCount'] }}</p>
-                <p class="mt-2 text-sm text-slate-500">Data perjadin pada filter aktif</p>
-            </article>
-            <article class="rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 to-white p-5 shadow-sm">
-                <p class="text-sm font-medium text-sky-700">Total Nominal</p>
-                <p class="mt-3 text-3xl font-semibold text-slate-900">Rp {{ number_format($summary['totalGrandTotal'], 0, ',', '.') }}</p>
-                <p class="mt-2 text-sm text-slate-500">Grand total seluruh komponen SPPD</p>
-            </article>
-            <article class="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-5 shadow-sm">
-                <p class="text-sm font-medium text-emerald-700">Dokumen Lengkap</p>
-                <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $summary['completeDocuments'] }}</p>
-                <p class="mt-2 text-sm text-slate-500">Tidak ada checklist bukti kurang</p>
-            </article>
-            <article class="rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5 shadow-sm">
-                <p class="text-sm font-medium text-amber-700">Perjadin Terbayarkan</p>
-                <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $summary['paidCount'] }}</p>
-                <p class="mt-2 text-sm text-slate-500">Rp {{ number_format($summary['paidGrandTotal'], 0, ',', '.') }} sudah dibayar</p>
-            </article>
-        </section>
-
-        <section class="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
-            <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <section class="perjadin-toolbar">
+            <div class="perjadin-toolbar-layout">
                 <div>
-                    <p class="text-sm font-medium text-sky-600">Daftar Perjadin</p>
-                    <h2 class="mt-1 text-2xl font-semibold tracking-tight text-slate-900">Data dipisah per kategori perjalanan dinas</h2>
-                    <p class="mt-2 text-sm text-slate-500">{{ $periodLabel }}</p>
+                    <h2 class="font-semibold text-slate-900">Daftar Perjadin</h2>
+                    <p class="mt-1 text-sm text-slate-500">{{ $periodLabel }}</p>
                 </div>
 
-                <div class="flex flex-col gap-3">
-                    <form action="{{ route('perjadin') }}" method="GET" data-auto-submit-filter class="flex flex-col gap-3 sm:flex-row sm:items-center">
-                        <select id="month" name="month" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
+                <div class="perjadin-controls">
+                    <form action="{{ route('perjadin') }}" method="GET" data-auto-submit-filter class="workspace-filter perjadin-filter" aria-label="Filter daftar Perjadin">
+                        <select id="month" name="month" aria-label="Bulan" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
                             @foreach ($monthOptions as $month)
                                 <option value="{{ $month['value'] }}" @selected($currentPeriod['month'] === $month['value'])>{{ $month['label'] }}</option>
                             @endforeach
                         </select>
-                        <select id="year" name="year" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
+                        <select id="year" name="year" aria-label="Tahun" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
                             @foreach ($yearOptions as $year)
                                 <option value="{{ $year }}" @selected($currentPeriod['year'] === $year)>{{ $year }}</option>
                             @endforeach
                         </select>
-                        <select id="category" name="category" data-auto-submit-control class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100 sm:w-72">
+                        <select id="category" name="category" aria-label="Kategori perjalanan" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
                             <option value="">Semua kategori</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category }}" @selected($selectedCategory === $category)>{{ $category }}</option>
                             @endforeach
                         </select>
-                        <input type="text" name="keyword" value="{{ $selectedKeyword }}" placeholder="Cari nama, surat tugas, tujuan..." data-auto-submit-control data-auto-submit-delay="450" class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100 sm:w-72" />
+                        <input type="text" name="keyword" aria-label="Cari nama, surat tugas, atau tujuan" value="{{ $selectedKeyword }}" placeholder="Cari nama, surat tugas, tujuan..." data-auto-submit-control data-auto-submit-delay="450" class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100" />
                         @if ($selectedCategory !== '' || $selectedKeyword !== '')
                             <a href="{{ route('perjadin', ['month' => $currentPeriod['month'], 'year' => $currentPeriod['year']]) }}" class="inline-flex items-center justify-center rounded-2xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-500 transition hover:border-slate-300 hover:text-slate-700">
                                 Reset
@@ -150,10 +88,10 @@
                                             </form>
                                         </details>
                                     @endif
-                                    <div class="border-t border-slate-100 px-4 py-3">
-                                        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Kuitansi</p>
-                                        <form action="{{ route('perjadin.receipts.export.xlsx') }}" method="GET" class="mt-3 space-y-3">
-                                            <select name="receipt_filter_type" data-receipt-filter-type class="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 outline-none transition focus:border-emerald-300 focus:ring-4 focus:ring-emerald-100">
+                                    <details data-dropdown data-receipt-export class="border-t border-slate-100">
+                                        <summary class="cursor-pointer px-4 py-2.5 text-sm font-medium text-slate-700">Kuitansi</summary>
+                                        <form action="{{ route('perjadin.receipts.export.xlsx') }}" method="GET" class="space-y-3 px-4 pb-3">
+                                            <select name="receipt_filter_type" aria-label="Filter kuitansi" data-receipt-filter-type class="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 outline-none transition focus:border-emerald-300 focus:ring-4 focus:ring-emerald-100">
                                                 <option value="">Semua kuitansi</option>
                                                 <option value="executor">Pilih berdasarkan nama</option>
                                                 <option value="assignment">Pilih berdasarkan surat tugas</option>
@@ -185,7 +123,7 @@
                                                 Download Kuitansi
                                             </button>
                                         </form>
-                                    </div>
+                                    </details>
                                 </div>
                             </details>
                             <a href="{{ route('add-perjadin', ['month' => $currentPeriod['month'], 'year' => $currentPeriod['year'], 'category' => $selectedCategory, 'keyword' => $selectedKeyword]) }}" class="perjadin-add-button inline-flex w-full items-center justify-center rounded-2xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 sm:w-auto">
@@ -197,45 +135,37 @@
             </div>
         </section>
 
-        <section class="grid gap-4 lg:grid-cols-3">
-            @foreach ($categorySummary as $item)
-                <article class="rounded-3xl border {{ $selectedCategory === $item['label'] ? 'border-sky-300 bg-sky-50/60' : 'border-slate-200 bg-white' }} p-5 shadow-sm">
-                    <p class="text-sm font-medium {{ $selectedCategory === $item['label'] ? 'text-sky-700' : 'text-slate-500' }}">{{ $item['label'] }}</p>
-                    <p class="mt-3 text-2xl font-semibold text-slate-900">{{ $item['count'] }} data</p>
-                    <p class="mt-2 text-sm font-medium text-slate-700">Rp {{ number_format($item['grand_total'], 0, ',', '.') }}</p>
-                    <p class="mt-2 text-sm text-slate-500">{{ $item['complete_count'] }} data tanpa bukti kurang</p>
-                </article>
-            @endforeach
-        </section>
-
         <div class="space-y-6">
             @foreach ($groupedEntries as $group)
                 @if ($selectedCategory !== '' && $selectedCategory !== $group['label'])
                     @continue
                 @endif
 
-                <section class="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
-                    <div class="flex flex-col gap-3 border-b border-slate-200 pb-5 lg:flex-row lg:items-end lg:justify-between">
+                @php
+                    $categoryStats = collect($categorySummary)->firstWhere('label', $group['label']);
+                @endphp
+                <section class="perjadin-category">
+                    <div class="perjadin-category-heading">
                         <div>
-                            <p class="text-sm font-medium text-amber-600">Kategori</p>
-                            <h3 class="mt-1 text-xl font-semibold text-slate-900">{{ $group['label'] }}</h3>
+                            <h3 class="font-semibold text-slate-900">{{ $group['label'] }}</h3>
                         </div>
-                        <div class="flex flex-wrap gap-3 text-sm">
-                            <span class="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-slate-600">{{ $group['count'] }} data</span>
-                            <span class="rounded-full border border-sky-200 bg-sky-50 px-4 py-2 font-medium text-sky-700">Rp {{ number_format($group['grand_total'], 0, ',', '.') }}</span>
+                        <div class="perjadin-category-totals">
+                            <span>{{ $group['count'] }} data</span>
+                            <span>{{ $categoryStats['complete_count'] }} data tanpa bukti kurang</span>
+                            <strong>Rp {{ number_format($group['grand_total'], 0, ',', '.') }}</strong>
                         </div>
                     </div>
 
                     @if ($group['count'] === 0)
-                        <div class="rounded-3xl border border-dashed border-slate-200 bg-slate-50 px-6 py-10 text-center text-sm text-slate-500">
+                        <div class="border-t border-slate-200 py-3 text-sm text-slate-500">
                             Belum ada data pada kategori ini.
                         </div>
                     @else
                         <div class="mt-5 overflow-hidden rounded-3xl border border-slate-200">
                             <div class="{{ $group['count'] > 6 ? 'max-h-[470px] overflow-y-auto' : '' }}">
                             <div class="overflow-x-auto">
-                            <table class="min-w-full divide-y divide-slate-200 text-sm">
-                                <thead class="sticky top-0 z-10 bg-slate-950 text-left text-slate-200">
+                            <x-ui.table class="perjadin-table" head-class="sticky top-0 z-10">
+                                <x-slot:head>
                                     <tr>
                                         <th class="px-4 py-3 font-medium">Pelaksana</th>
                                         <th class="px-4 py-3 font-medium">Surat Tugas</th>
@@ -248,8 +178,7 @@
                                         <th class="px-4 py-3 font-medium">Lampiran</th>
                                         <th class="px-4 py-3 font-medium">Aksi</th>
                                     </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-100 bg-white">
+                                </x-slot:head>
                                     @foreach ($group['items'] as $entry)
                                         @php
                                             $activeGroups = collect([
@@ -265,7 +194,7 @@
                                             <td class="px-4 py-4 align-top">
                                                 <p class="font-semibold text-slate-900">{{ $entry->executor_name }}</p>
                                                 <p class="mt-1 text-slate-500">{{ $entry->position_name }} / Gol. {{ $entry->grade }}</p>
-                                                <p class="mt-1 text-xs uppercase tracking-[0.18em] text-slate-400">{{ $entry->skpd_name }}</p>
+                                                <p class="mt-1 text-xs text-slate-500">{{ $entry->skpd_name }}</p>
                                             </td>
                                             <td class="px-4 py-4 align-top text-slate-600">
                                                 <p class="font-medium text-slate-900">{{ $entry->assignment_number }}</p>
@@ -282,9 +211,9 @@
                                                 <span class="text-xs text-slate-400">s/d {{ optional($entry->end_date)->translatedFormat('d M Y') }}</span>
                                             </td>
                                             <td class="px-4 py-4 align-top">
-                                                <div class="flex flex-wrap gap-2">
+                                                <div class="perjadin-costs text-slate-600">
                                                     @forelse ($activeGroups as $label)
-                                                        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">{{ $label }}</span>
+                                                        <span>{{ $label }}</span>@if (! $loop->last), @endif
                                                     @empty
                                                         <span class="text-slate-400">Belum ada rincian biaya aktif</span>
                                                     @endforelse
@@ -296,8 +225,8 @@
                                                     @endif
                                                 </div>
                                             </td>
-                                            <td class="px-4 py-4 align-top font-semibold text-slate-900">
-                                                Rp {{ number_format($entry->grand_total, 0, ',', '.') }}
+                                            <td class="px-4 py-4 align-top text-right font-semibold text-slate-900">
+                                                <span class="workspace-money">Rp {{ number_format($entry->grand_total, 0, ',', '.') }}</span>
                                                 @if ($entry->sbu_comparison_summary)
                                                     <div class="mt-2">
                                                         <span class="inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-medium leading-none {{ $entry->sbu_comparison_summary['tone'] }}">
@@ -360,10 +289,16 @@
                                                 </div>
                                             </td>
                                             <td class="px-4 py-4 align-top">
-                                                <div class="flex min-w-52 flex-wrap gap-2">
+                                                <div class="workspace-row-actions">
                                                     <a href="{{ route('perjadin.show', ['perjadinEntry' => $entry, 'month' => $currentPeriod['month'], 'year' => $currentPeriod['year'], 'category' => $selectedCategory, 'keyword' => $selectedKeyword]) }}" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-sky-300 hover:text-sky-700">
                                                         Detail
                                                     </a>
+                                                    <a href="{{ route('perjadin.edit', ['perjadinEntry' => $entry, 'month' => $currentPeriod['month'], 'year' => $currentPeriod['year'], 'category' => $selectedCategory, 'keyword' => $selectedKeyword]) }}" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">
+                                                        Edit
+                                                    </a>
+                                                    <details data-dropdown data-row-actions>
+                                                        <summary class="workspace-action-more" aria-label="Tindakan lainnya untuk {{ $entry->executor_name }}">Lainnya</summary>
+                                                        <div class="workspace-row-menu">
                                                     @php
                                                         $paymentToggleConfirm = $entry->paid_at
                                                             ? ($entry->payment_printed_at
@@ -383,11 +318,8 @@
                                                             Duplikat
                                                         </button>
                                                     </form>
-                                                    <a href="{{ route('perjadin.edit', ['perjadinEntry' => $entry, 'month' => $currentPeriod['month'], 'year' => $currentPeriod['year'], 'category' => $selectedCategory, 'keyword' => $selectedKeyword]) }}" class="inline-flex items-center justify-center rounded-full border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-700 transition hover:bg-sky-100">
-                                                        Edit
-                                                    </a>
                                                     @if (auth()->user()->hasAnyRole(['admin', 'bendahara']))
-                                                        <form action="{{ route('perjadin.destroy', $entry) }}?month={{ $currentPeriod['month'] }}&year={{ $currentPeriod['year'] }}&category={{ urlencode($selectedCategory) }}&keyword={{ urlencode($selectedKeyword) }}" method="POST" onsubmit="return confirm('Hapus data perjadin ini?');">
+                                                        <form class="workspace-danger-row" action="{{ route('perjadin.destroy', $entry) }}?month={{ $currentPeriod['month'] }}&year={{ $currentPeriod['year'] }}&category={{ urlencode($selectedCategory) }}&keyword={{ urlencode($selectedKeyword) }}" method="POST" onsubmit="return confirm('Hapus data perjadin ini?');">
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="submit" class="inline-flex items-center justify-center rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100">
@@ -395,12 +327,13 @@
                                                             </button>
                                                         </form>
                                                     @endif
+                                                        </div>
+                                                    </details>
                                                 </div>
                                             </td>
                                         </tr>
                                     @endforeach
-                                </tbody>
-                            </table>
+                            </x-ui.table>
                             </div>
                             </div>
                         </div>

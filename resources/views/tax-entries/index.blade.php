@@ -3,26 +3,26 @@
 
     <div class="space-y-6">
         <section class="grid gap-4 lg:grid-cols-4">
-            <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            <x-ui.panel tag="article" data-summary-tone="info">
                 <p class="text-sm font-medium text-slate-500">Total Data</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $summary['count'] }}</p>
                 <p class="mt-2 text-sm text-slate-500">Data pajak pada filter aktif</p>
-            </article>
-            <article class="rounded-3xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="success">
                 <p class="text-sm font-medium text-emerald-700">Penerimaan</p>
                 <p class="mt-3 text-2xl font-semibold text-slate-900">Rp {{ number_format($summary['receiptTotal'], 0, ',', '.') }}</p>
                 <p class="mt-2 text-sm text-slate-500">Total nominal penerimaan</p>
-            </article>
-            <article class="rounded-3xl border border-rose-200 bg-rose-50 p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="expense">
                 <p class="text-sm font-medium text-rose-700">Pengeluaran</p>
                 <p class="mt-3 text-2xl font-semibold text-slate-900">Rp {{ number_format($summary['expenseTotal'], 0, ',', '.') }}</p>
                 <p class="mt-2 text-sm text-slate-500">Total nominal pengeluaran</p>
-            </article>
-            <article class="rounded-3xl border border-sky-200 bg-sky-50 p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="finance">
                 <p class="text-sm font-medium text-sky-700">Saldo</p>
                 <p class="mt-3 text-2xl font-semibold text-slate-900">Rp {{ number_format($summary['balanceTotal'], 0, ',', '.') }}</p>
                 <p class="mt-2 text-sm text-slate-500">Akumulasi saldo filter aktif</p>
-            </article>
+            </x-ui.panel>
         </section>
 
         <section class="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
@@ -34,14 +34,14 @@
                 </div>
 
                 <div class="flex flex-col gap-3">
-                    <form action="{{ route('pajak.index') }}" method="GET" data-auto-submit-filter class="flex flex-col gap-3 sm:flex-row sm:items-center">
-                        <select name="category" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
+                    <form action="{{ route('pajak.index') }}" method="GET" data-auto-submit-filter class="workspace-filter">
+                        <select name="category" aria-label="Periode pajak" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
                             <option value="">Semua periode</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category }}" @selected($selectedCategory === $category)>{{ $category }}</option>
                             @endforeach
                         </select>
-                        <input type="text" name="keyword" value="{{ $selectedKeyword }}" placeholder="Cari bukti, billing, NTPN..." data-auto-submit-control data-auto-submit-delay="450" class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100 sm:w-72" />
+                        <input type="text" name="keyword" aria-label="Cari bukti, billing, atau NTPN" value="{{ $selectedKeyword }}" placeholder="Cari bukti, billing, NTPN..." data-auto-submit-control data-auto-submit-delay="450" class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100 sm:w-72" />
                         @if ($selectedCategory !== '' || $selectedKeyword !== '')
                             <a href="{{ route('pajak.index') }}" class="inline-flex items-center justify-center rounded-2xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-500 transition hover:border-slate-300 hover:text-slate-700">
                                 Reset
@@ -82,8 +82,8 @@
                         <h3 class="text-sm font-semibold text-slate-900">Data Pajak GU / LS</h3>
                     </div>
                     <div class="overflow-x-auto">
-                        <table class="min-w-full divide-y divide-slate-200 text-sm">
-                            <thead class="bg-slate-950 text-left text-slate-200">
+                        <x-ui.table>
+                        <x-slot:head>
                                 <tr>
                                     <th class="px-4 py-3 font-medium">Tanggal</th>
                                     <th class="px-4 py-3 font-medium">Kategori</th>
@@ -96,8 +96,7 @@
                                     <th class="px-4 py-3 text-right font-medium">Saldo</th>
                                     <th class="px-4 py-3 font-medium">Aksi</th>
                                 </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100 bg-white">
+                            </x-slot:head>
                                 @foreach ($entries as $entry)
                                     <tr>
                                         <td class="px-4 py-4 align-top text-slate-600">{{ optional($entry->entry_date)->translatedFormat('d M Y') }}</td>
@@ -141,8 +140,7 @@
                                         </td>
                                     </tr>
                                 @endforeach
-                            </tbody>
-                        </table>
+                            </x-ui.table>
                     </div>
                 </div>
             @endif

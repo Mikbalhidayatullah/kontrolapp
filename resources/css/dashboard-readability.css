@@ -1,0 +1,70 @@
+@media screen {
+
+    .app-shell main .dashboard-period-heading {
+        padding: 16px 18px;
+        border-block: 1px solid #93c5fd;
+        border-left: 4px solid #2563eb;
+        background: #dbeafe;
+    }
+    .app-shell main .dashboard-period-heading > span {
+        color: #1e3a8a;
+        font-weight: 600;
+    }
+    .app-shell main .dashboard-period-heading > h2 { font-size: 24px; line-height: 1.35; }
+    .app-shell main .dashboard-overview .dashboard-metrics { border: 0; }
+    .app-shell main .dashboard-overview .dashboard-balances { margin-top: 20px; }
+    .app-shell main .dashboard-overview .dashboard-metrics > div > p:nth-child(2) {
+        font-size: 24px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .app-shell main .dashboard-overview .dashboard-balance[data-summary-tone] {
+        padding: 16px;
+        border: 1px solid var(--summary-border);
+        border-left: 4px solid var(--summary-accent);
+        border-radius: 8px;
+    }
+    .app-shell main .dashboard-overview .dashboard-balance > .flex > span:first-child {
+        color: #262626;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+    .app-shell main .dashboard-overview .dashboard-balance > .flex > span:nth-child(2) {
+        font-size: 24px;
+        line-height: 1.3;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+    }
+    .app-shell main .dashboard-overview .dashboard-balance > p { color: #404040; }
+
+    .app-shell main .dashboard-overview .dashboard-figures > .dashboard-summary {
+        padding: 18px;
+        border: 1px solid var(--summary-border);
+        border-left: 4px solid var(--summary-accent);
+        border-radius: 8px;
+    }
+    .app-shell main .dashboard-overview .dashboard-summary > p:first-child {
+        color: #262626;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+    .app-shell main .dashboard-overview .dashboard-summary > p:nth-child(2) {
+        margin-top: 8px;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+    .app-shell main .dashboard-overview .dashboard-summary > div { color: #404040; line-height: 1.6; }
+
+    @media (max-width: 639px) {
+        .app-shell main .dashboard-period-heading { padding: 14px; }
+        .app-shell main .dashboard-period-heading > h2 { font-size: 22px; }
+        .app-shell main .dashboard-overview .dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .app-shell main .dashboard-overview .dashboard-metrics > div:nth-child(3) { grid-column: 1 / -1; }
+        .app-shell main .dashboard-overview .dashboard-figures > .dashboard-summary { padding: 16px; }
+        .app-shell main .dashboard-overview .dashboard-summary > p:nth-child(2),
+        .app-shell main .dashboard-overview .dashboard-balance > .flex > span:nth-child(2) { font-size: 24px; }
+    }
+}

@@ -28,13 +28,7 @@
                 @endif
 
                 <section class="space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-100 text-sm font-semibold text-sky-700">01</div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-slate-900">Data Program / Kegiatan</h3>
-                            <p class="text-sm text-slate-500">Kode mengikuti jenis baris: Program, Kegiatan, Sub Kegiatan, atau Rekening.</p>
-                        </div>
-                    </div>
+                    <x-ui.form-heading data-summary-tone="info" number="01" title="Data Program / Kegiatan" description="Kode mengikuti jenis baris: Program, Kegiatan, Sub Kegiatan, atau Rekening." />
 
                     <div class="grid gap-5 md:grid-cols-2">
                         <div>
@@ -98,13 +92,7 @@
                 </section>
 
                 <section class="space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-100 text-sm font-semibold text-amber-700">02</div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-slate-900">Kontrak</h3>
-                            <p class="text-sm text-slate-500">Nilai, nomor/tanggal, pelaksana, keluaran, volume, dan satuan.</p>
-                        </div>
-                    </div>
+                    <x-ui.form-heading data-summary-tone="finance" number="02" title="Kontrak" description="Nilai, nomor/tanggal, pelaksana, keluaran, volume, dan satuan." />
 
                     <div class="grid gap-5 md:grid-cols-2">
                         <div>
@@ -142,13 +130,7 @@
                 </section>
 
                 <section class="space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100 text-sm font-semibold text-emerald-700">03</div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-slate-900">Realisasi</h3>
-                            <p class="text-sm text-slate-500">Persentase keuangan dan fisik dihitung otomatis dari realisasi dibagi pagu.</p>
-                        </div>
-                    </div>
+                    <x-ui.form-heading data-summary-tone="success" number="03" title="Realisasi" description="Persentase keuangan dan fisik dihitung otomatis dari realisasi dibagi pagu." />
 
                     <div class="grid gap-5 md:grid-cols-2">
                         <div>

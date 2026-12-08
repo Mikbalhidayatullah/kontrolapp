@@ -1,0 +1,185 @@
+@media screen {
+    .app-shell {
+        --workspace-background: #f7f7f7;
+        --workspace-ink: #262626;
+        --workspace-muted: #595959;
+        --workspace-border: #dedede;
+        --workspace-table-header: #f0f0f0;
+        --workspace-primary: #1d4ed8;
+        --workspace-primary-hover: #1e40af;
+        --workspace-success: #166534;
+        --workspace-warning: #92400e;
+        --workspace-danger: #b91c1c;
+        --workspace-download-background: #fff;
+        --workspace-download-ink: #166534;
+        --workspace-download-border: #15803d;
+        --workspace-download-hover: #166534;
+    }
+
+    /* Keep utility colors local to content; the dark navigation keeps its own palette. */
+    .app-shell :is(main, .workspace-header, footer),
+    .app-shell > .relative {
+        --color-slate-50: #fafafa;
+        --color-slate-100: #f5f5f5;
+        --color-slate-200: #e5e5e5;
+        --color-slate-300: #d4d4d4;
+        --color-slate-400: #737373;
+        --color-slate-500: #737373;
+        --color-slate-600: #595959;
+        --color-slate-700: #404040;
+        --color-slate-800: #333333;
+        --color-slate-900: #262626;
+        --color-slate-950: #171717;
+        --color-sky-50: #eff6ff;
+        --color-sky-100: #dbeafe;
+        --color-sky-200: #bfdbfe;
+        --color-sky-300: #93c5fd;
+        --color-sky-400: #60a5fa;
+        --color-sky-500: #2563eb;
+        --color-sky-600: #1d4ed8;
+        --color-sky-700: #1d4ed8;
+        --color-sky-800: #1e40af;
+        --color-sky-900: #1e3a8a;
+        --color-violet-50: #fafafa;
+        --color-violet-100: #f5f5f5;
+        --color-violet-200: #e5e5e5;
+        --color-violet-300: #d4d4d4;
+        --color-violet-600: #595959;
+        --color-violet-700: #404040;
+        --color-emerald-50: #f0fdf4;
+        --color-emerald-100: #dcfce7;
+        --color-emerald-200: #bbf7d0;
+        --color-emerald-600: #15803d;
+        --color-emerald-700: #166534;
+        --color-amber-50: #fffbeb;
+        --color-amber-100: #fef3c7;
+        --color-amber-200: #fde68a;
+        --color-amber-600: #a16207;
+        --color-amber-700: #92400e;
+        --color-rose-50: #fef2f2;
+        --color-rose-100: #fee2e2;
+        --color-rose-200: #fecaca;
+        --color-rose-600: #b91c1c;
+        --color-rose-700: #b91c1c;
+    }
+
+    .app-shell main { color: var(--workspace-ink); }
+
+    .app-shell .lrfk-table tbody {
+        --color-slate-700: oklch(37.2% 0.044 257.287);
+    }
+
+    .app-shell main :is(button, a)[class~="bg-slate-900"],
+    .app-shell > .relative button[class~="bg-slate-900"],
+    .app-shell main :is(button, a)[class~="bg-blue-600"],
+    .app-shell main :is(button, a)[class~="bg-emerald-600"],
+    .app-shell main :is(button, a, summary)[class~="border-emerald-200"] {
+        border-color: var(--workspace-primary);
+        background-color: var(--workspace-primary);
+        color: #fff;
+    }
+
+    .app-shell main :is(button, a)[class~="bg-slate-900"]:hover,
+    .app-shell > .relative button[class~="bg-slate-900"]:hover,
+    .app-shell main :is(button, a)[class~="bg-blue-600"]:hover,
+    .app-shell main :is(button, a)[class~="bg-emerald-600"]:hover,
+    .app-shell main :is(button, a, summary)[class~="border-emerald-200"]:hover {
+        border-color: var(--workspace-primary-hover);
+        background-color: var(--workspace-primary-hover);
+        color: #fff;
+    }
+
+    .app-shell main :is(input[type="checkbox"], input[type="radio"]),
+    .app-shell > .relative :is(input[type="checkbox"], input[type="radio"]) {
+        accent-color: var(--workspace-primary);
+        color: var(--workspace-primary);
+    }
+
+    .app-shell :is(main, .workspace-header) :is(input, select, textarea, button, a, summary):focus-visible,
+    .app-shell > .relative :is(input, button):focus-visible {
+        outline-color: var(--workspace-primary);
+        --tw-ring-color: #dbeafe;
+    }
+
+    /* Blue headings and reference panels are information, not an action or a status. */
+    .app-shell main :is(p, span, h2, h3, h4)[class~="text-sky-600"],
+    .app-shell main :is(p, span, h2, h3, h4)[class~="text-sky-700"],
+    .app-shell main :is(p, span, h2, h3, h4)[class~="text-cyan-600"],
+    .app-shell main .dashboard-page p.text-sm.font-medium {
+        color: var(--workspace-muted);
+    }
+
+    .app-shell main :is(div, section, article, label):not([data-group])[class*="bg-sky-50"],
+    .app-shell main :is(div, section, article, label):not([data-group])[class*="bg-cyan-50"],
+    .app-shell main .h-10.w-10[class*="bg-"] {
+        border-color: var(--workspace-border);
+        background-color: #f5f5f5;
+        color: var(--workspace-muted);
+    }
+
+    .app-shell main .perjadin-table td:nth-child(3) > span {
+        border-color: var(--workspace-border);
+        background-color: #f5f5f5;
+        color: var(--workspace-muted);
+    }
+
+    .app-shell main [data-group]:has([data-group-toggle]:checked) {
+        border-color: #93c5fd;
+        background-color: #eff6ff;
+    }
+
+    .app-shell main .perjadin-export-dropdown :is(summary, label, button[type="button"], a):hover {
+        background-color: #f5f5f5;
+        color: var(--workspace-ink);
+    }
+
+    .app-shell main form[action*="/bayar"] button[class~="border-emerald-200"],
+    .app-shell main form[action*="/serahkan"] button[class~="border-emerald-200"] {
+        border-color: #bbf7d0;
+        background-color: #f0fdf4;
+        color: var(--workspace-success);
+    }
+
+    .app-shell main form[action*="/bayar"] button[class~="border-emerald-200"]:hover,
+    .app-shell main form[action*="/serahkan"] button[class~="border-emerald-200"]:hover {
+        background-color: #dcfce7;
+    }
+
+    .app-shell main :is(button, a)[class~="border-rose-200"] {
+        border-color: #fecaca;
+        background-color: #fef2f2;
+        color: var(--workspace-danger);
+    }
+
+    .app-shell main :is(button, a)[class~="border-rose-200"]:hover {
+        background-color: #fee2e2;
+    }
+
+    .app-shell main :is(a[href*="/export/"], a[href*="/kuitansi-excel"],
+        a[href="#pilih-surat-tugas-export"], form[action*="/export/"] button[type="submit"],
+        form[action*="/halaman-bayar/konfirmasi"] button[type="submit"],
+        #receipt-download-form button[type="submit"], .perjadin-export-summary) {
+        border-color: var(--workspace-download-border);
+        background-color: var(--workspace-download-background);
+        color: var(--workspace-download-ink);
+    }
+
+    .app-shell main :is(a[href*="/export/"], a[href*="/kuitansi-excel"],
+        a[href="#pilih-surat-tugas-export"], form[action*="/export/"] button[type="submit"],
+        form[action*="/halaman-bayar/konfirmasi"] button[type="submit"],
+        #receipt-download-form button[type="submit"], .perjadin-export-summary):hover {
+        border-color: var(--workspace-download-hover);
+        background-color: var(--workspace-download-hover);
+        color: #fff;
+    }
+
+    .app-shell main :is(a[href*="/detail/pdf"], form[action*="/duplicate"] button) {
+        border-color: var(--workspace-control-border, var(--workspace-border));
+        background-color: #fff;
+        color: var(--workspace-ink);
+    }
+    .app-shell main :is(a[href*="/detail/pdf"], form[action*="/duplicate"] button):hover {
+        background-color: #f5f5f5;
+        color: var(--workspace-ink);
+    }
+}

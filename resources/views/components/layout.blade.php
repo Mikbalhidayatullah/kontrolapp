@@ -7,7 +7,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
     <title>{{ trim($title ?? 'Kontrol App') }}</title>
 </head>
-<body id="page-top" class="h-full text-slate-900">
+<body id="page-top" class="app-shell h-full text-slate-900">
     <div class="min-h-full">
         <x-navbar />
 
@@ -99,7 +99,7 @@
         class="inline-flex items-center justify-center text-white"
         aria-label="Kembali ke atas"
         title="Kembali ke atas"
-        style="position: fixed; right: 20px; bottom: 20px; z-index: 9999; width: 48px; height: 48px; border-radius: 9999px; background: #0f172a; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);"
+        style="position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 40px; height: 40px; border-radius: 6px; background: #334155; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);"
     >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width: 22px; height: 22px;">
             <path d="M12 19V5" stroke-linecap="round" stroke-linejoin="round" />

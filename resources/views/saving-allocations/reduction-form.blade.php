@@ -28,13 +28,7 @@
                     @endif
 
                     <section class="space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-100 text-sm font-semibold text-sky-700">01</div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-slate-900">Periode Pengurangan</h3>
-                                <p class="text-sm text-slate-500">Pengurangan akan dicatat ke bulan dan tahun yang sedang dipilih.</p>
-                            </div>
-                        </div>
+                        <x-ui.form-heading data-summary-tone="info" number="01" title="Periode Pengurangan" description="Pengurangan akan dicatat ke bulan dan tahun yang sedang dipilih." />
 
                         <div class="grid gap-5 md:grid-cols-2">
                             <div>
@@ -57,13 +51,7 @@
                     </section>
 
                     <section class="space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-rose-100 text-sm font-semibold text-rose-700">02</div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-slate-900">Rincian Pengurangan</h3>
-                                <p class="text-sm text-slate-500">Pilih sumber saving yang sedang dibayarkan kembali, lalu isi nominal pengurangannya.</p>
-                            </div>
-                        </div>
+                        <x-ui.form-heading data-summary-tone="expense" number="02" title="Rincian Pengurangan" description="Pilih sumber saving yang sedang dibayarkan kembali, lalu isi nominal pengurangannya." />
 
                         <div class="grid gap-5 md:grid-cols-2">
                             <div class="md:col-span-2">

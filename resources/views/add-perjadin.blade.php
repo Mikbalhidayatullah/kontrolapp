@@ -176,13 +176,7 @@
                 @endif
 
                 <section class="space-y-5">
-                    <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-900 text-sm font-semibold text-white">00</div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-slate-900">Kategori dan Wilayah Perjalanan</h3>
-                            <p class="text-sm text-slate-500">Kategori selalu dipilih lebih dulu, lalu wilayah asal dan tujuan muncul khusus untuk perjadin dalam daerah.</p>
-                        </div>
-                    </div>
+                    <x-ui.form-heading data-summary-tone="source" number="00" title="Kategori dan Wilayah Perjalanan" description="Kategori selalu dipilih lebih dulu, lalu wilayah asal dan tujuan muncul khusus untuk perjadin dalam daerah." />
 
                     <div class="space-y-5">
                         <div class="rounded-3xl border border-slate-200 bg-slate-50/70 p-5">
@@ -421,13 +415,7 @@
                 </section>
 
                 <section class="space-y-5">
-                    <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-100 text-sm font-semibold text-amber-700">01</div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-slate-900">Informasi Umum</h3>
-                            <p class="text-sm text-slate-500">Isi identitas pelaksana dan unit kerja.</p>
-                        </div>
-                    </div>
+                    <x-ui.form-heading data-summary-tone="info" number="01" title="Informasi Umum" description="Isi identitas pelaksana dan unit kerja." />
 
                     <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-6">
                         <div class="xl:col-span-2">
@@ -500,13 +488,7 @@
                 </section>
 
                 <section class="space-y-5">
-                    <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-100 text-sm font-semibold text-sky-700">02</div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-slate-900">Jangka Waktu Surat Perintah Tugas</h3>
-                            <p class="text-sm text-slate-500">Lengkapi tanggal dan informasi surat tugas.</p>
-                        </div>
-                    </div>
+                    <x-ui.form-heading data-summary-tone="finance" number="02" title="Jangka Waktu Surat Perintah Tugas" description="Lengkapi tanggal dan informasi surat tugas." />
 
                     <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-6">
                         <div>
@@ -590,13 +572,7 @@
                 </section>
 
                 <section class="space-y-5">
-                    <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100 text-sm font-semibold text-emerald-700">03</div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-slate-900">Bukti Sesuai SPPD</h3>
-                            <p class="text-sm text-slate-500">Aktifkan hanya komponen biaya yang digunakan.</p>
-                        </div>
-                    </div>
+                    <x-ui.form-heading data-summary-tone="success" number="03" title="Bukti Sesuai SPPD" description="Aktifkan hanya komponen biaya yang digunakan." />
 
                     <div class="space-y-5">
                         <article class="rounded-3xl border border-slate-200 bg-slate-50/70 p-5" data-group>
@@ -981,13 +957,7 @@
                 </section>
 
                 <section class="space-y-5">
-                    <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-100 text-sm font-semibold text-violet-700">04</div>
-                        <div>
-                            <h3 class="text-lg font-semibold text-slate-900">Dokumentasi</h3>
-                            <p class="text-sm text-slate-500">Unggah PDF foto kegiatan, bukti nota atau tiket, dan laporan perjadin.</p>
-                        </div>
-                    </div>
+                    <x-ui.form-heading data-summary-tone="history" number="04" title="Dokumentasi" description="Unggah PDF foto kegiatan, bukti nota atau tiket, dan laporan perjadin." />
 
                     <div class="grid gap-5 md:grid-cols-3">
                         <div>

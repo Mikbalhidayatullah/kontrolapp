@@ -32,13 +32,7 @@
                     @endif
 
                     <section class="space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-100 text-sm font-semibold text-sky-700">01</div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-slate-900">Waktu Transaksi</h3>
-                                <p class="text-sm text-slate-500">Isi tanggal dan waktu penyerahan transaksi operasional.</p>
-                            </div>
-                        </div>
+                        <x-ui.form-heading data-summary-tone="context" number="01" title="Waktu Transaksi" description="Isi tanggal dan waktu penyerahan transaksi operasional." />
 
                         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                             <div>
@@ -66,13 +60,7 @@
                     </section>
 
                     <section class="space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100 text-sm font-semibold text-emerald-700">02</div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-slate-900">Nominal Operasional</h3>
-                                <p class="text-sm text-slate-500">Isi nominal operasional untuk transaksi ini.</p>
-                            </div>
-                        </div>
+                        <x-ui.form-heading data-summary-tone="finance" number="02" title="Nominal Operasional" description="Isi nominal operasional untuk transaksi ini." />
 
                         <div class="grid gap-5 md:grid-cols-2">
                             <div data-panel="amount_out">
@@ -91,13 +79,7 @@
                     </section>
 
                     <section class="space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-100 text-sm font-semibold text-violet-700">03</div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-slate-900">Pihak Terkait</h3>
-                                <p class="text-sm text-slate-500">Isi pihak ketiga, petugas, pejabat, dan lokasi transaksi.</p>
-                            </div>
-                        </div>
+                        <x-ui.form-heading data-summary-tone="info" number="03" title="Pihak Terkait" description="Isi pihak ketiga, petugas, pejabat, dan lokasi transaksi." />
 
                         <div class="grid gap-5 md:grid-cols-2">
                             <div>
@@ -120,13 +102,7 @@
                     </section>
 
                     <section class="space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-100 text-sm font-semibold text-amber-700">04</div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-slate-900">Sumber Dana</h3>
-                                <p class="text-sm text-slate-500">Pilih sumber dana yang dipakai untuk transaksi ini.</p>
-                            </div>
-                        </div>
+                        <x-ui.form-heading data-summary-tone="source" number="04" title="Sumber Dana" description="Pilih sumber dana yang dipakai untuk transaksi ini." />
 
                         <div class="grid gap-5 md:grid-cols-2">
                             <div class="md:col-span-2">
@@ -171,13 +147,7 @@
                     </section>
 
                     <section class="space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-rose-100 text-sm font-semibold text-rose-700">05</div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-slate-900">Lampiran Bukti</h3>
-                                <p class="text-sm text-slate-500">Upload PDF, JPG, atau PNG untuk melengkapi data transaksi.</p>
-                            </div>
-                        </div>
+                        <x-ui.form-heading data-summary-tone="history" number="05" title="Lampiran Bukti" description="Upload PDF, JPG, atau PNG untuk melengkapi data transaksi." />
 
                         @if ($isEdit && $entry->proof_original_name)
                             <div id="current-proof-wrapper" class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">

@@ -28,13 +28,7 @@
                     @endif
 
                     <section class="space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-100 text-sm font-semibold text-sky-700">01</div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-slate-900">Periode Dashboard</h3>
-                                <p class="text-sm text-slate-500">Form ini otomatis mengikuti periode aktif {{ $periodLabel }} saat dibuka dari daftar dana saving, tetapi tetap bisa disiapkan untuk bulan atau tahun lain.</p>
-                            </div>
-                        </div>
+                        <x-ui.form-heading data-summary-tone="info" number="01" title="Periode Dashboard" description="Form ini otomatis mengikuti periode aktif {{ $periodLabel }} saat dibuka dari daftar dana saving, tetapi tetap bisa disiapkan untuk bulan atau tahun lain." />
 
                         <div class="grid gap-5 md:grid-cols-2">
                             <div>
@@ -60,13 +54,7 @@
                     </section>
 
                     <section class="space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100 text-sm font-semibold text-emerald-700">02</div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-slate-900">Rincian Dana Saving</h3>
-                                <p class="text-sm text-slate-500">Masukkan sumber saving dan nominalnya. Urutan tampil di dashboard sekarang diatur otomatis oleh sistem.</p>
-                            </div>
-                        </div>
+                        <x-ui.form-heading data-summary-tone="finance" number="02" title="Rincian Dana Saving" description="Masukkan sumber saving dan nominalnya. Urutan tampil di dashboard sekarang diatur otomatis oleh sistem." />
 
                         <div class="grid gap-5 md:grid-cols-2">
                             <div class="md:col-span-2">
@@ -89,13 +77,7 @@
                     </section>
 
                     <section class="space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-100 text-sm font-semibold text-violet-700">03</div>
-                            <div>
-                                <h3 class="text-lg font-semibold text-slate-900">Status Dashboard</h3>
-                                <p class="text-sm text-slate-500">Atur apakah baris saving ini ikut dihitung pada rekap dashboard atau hanya disimpan sebagai histori.</p>
-                            </div>
-                        </div>
+                        <x-ui.form-heading data-summary-tone="success" number="03" title="Status Dashboard" description="Atur apakah baris saving ini ikut dihitung pada rekap dashboard atau hanya disimpan sebagai histori." />
 
                         <div class="space-y-3">
                             <label class="flex items-center justify-between rounded-3xl border border-slate-200 bg-slate-50 px-5 py-4">

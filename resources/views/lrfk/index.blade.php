@@ -35,26 +35,26 @@
 
     <div data-lrfk-report class="space-y-6">
         <section class="grid gap-4 lg:grid-cols-4">
-            <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            <x-ui.panel tag="article" data-summary-tone="info">
                 <p class="text-sm font-medium text-slate-500">Total Data</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $summary['count'] }}</p>
                 <p class="mt-2 text-sm text-slate-500">Baris LRFK pada filter aktif</p>
-            </article>
-            <article class="rounded-3xl border border-sky-200 bg-sky-50 p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="finance">
                 <p class="text-sm font-medium text-sky-700">Pagu Anggaran</p>
                 <p class="mt-3 text-2xl font-semibold text-slate-900">Rp {{ number_format($summary['pagu'], 0, ',', '.') }}</p>
                 <p class="mt-2 text-sm text-slate-500">Total dari level tertinggi filter aktif</p>
-            </article>
-            <article class="rounded-3xl border border-amber-200 bg-amber-50 p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="history">
                 <p class="text-sm font-medium text-amber-700">Kontrak</p>
                 <p class="mt-3 text-2xl font-semibold text-slate-900">Rp {{ number_format($summary['contract'], 0, ',', '.') }}</p>
                 <p class="mt-2 text-sm text-slate-500">Nilai kontrak terisi</p>
-            </article>
-            <article class="rounded-3xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="success">
                 <p class="text-sm font-medium text-emerald-700">Realisasi</p>
                 <p class="mt-3 text-2xl font-semibold text-slate-900">Rp {{ number_format($summary['realization'], 0, ',', '.') }}</p>
                 <p class="mt-2 text-sm text-slate-500">Realisasi keuangan</p>
-            </article>
+            </x-ui.panel>
         </section>
 
         @if ($selectedVersion === \App\Models\LrfkEntry::DATASET_PERJADIN && $unlinkedPaidPerjadin->isNotEmpty())
@@ -110,15 +110,15 @@
                 </div>
 
                 <div class="flex flex-col gap-3">
-                    <form action="{{ route('lrfk.index') }}" method="GET" data-auto-submit-filter class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <form action="{{ route('lrfk.index') }}" method="GET" data-auto-submit-filter class="workspace-filter">
                         <input type="hidden" name="version" value="{{ $selectedVersion }}" />
-                        <select name="level" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
+                        <select name="level" aria-label="Jenis data LRFK" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
                             <option value="">Semua jenis</option>
                             @foreach ($levelOptions as $value => $label)
                                 <option value="{{ $value }}" @selected($selectedLevel === $value)>{{ $label }}</option>
                             @endforeach
                         </select>
-                        <input type="text" name="keyword" value="{{ $selectedKeyword }}" placeholder="Cari kode, rekening, kegiatan..." data-auto-submit-control data-auto-submit-delay="450" class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100 sm:w-80" />
+                        <input type="text" name="keyword" aria-label="Cari kode, rekening, atau kegiatan" value="{{ $selectedKeyword }}" placeholder="Cari kode, rekening, kegiatan..." data-auto-submit-control data-auto-submit-delay="450" class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100 sm:w-80" />
                         @if ($selectedLevel !== '' || $selectedKeyword !== '')
                             <a href="{{ route('lrfk.index', ['version' => $selectedVersion]) }}" class="inline-flex items-center justify-center rounded-2xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-500 transition hover:border-slate-300 hover:text-slate-700">
                                 Reset

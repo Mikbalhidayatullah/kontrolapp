@@ -4,7 +4,7 @@
         $inputClass = 'mt-2 block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100';
         $oldScalar = function ($key) { $value = old($key, ''); return is_scalar($value) ? (string) $value : ''; };
     @endphp
-    <form method="POST" action="{{ route('perjadin-employees.store') }}" class="mx-auto max-w-3xl space-y-5">
+    <form data-form-heading data-summary-tone="info" method="POST" action="{{ route('perjadin-employees.store') }}" class="mx-auto max-w-3xl space-y-5">
         @csrf
         <div class="grid gap-5 sm:grid-cols-2">
             <div><label for="name" class="text-sm font-medium">Nama Pegawai</label><input id="name" name="name" type="text" required maxlength="255" value="{{ $oldScalar('name') }}" class="{{ $inputClass }}" />@error('name')<p class="mt-1 text-sm text-rose-700">{{ $message }}</p>@enderror</div>

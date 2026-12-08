@@ -102,7 +102,7 @@
                 @endif
 
                 <section class="space-y-4">
-                    <div class="flex items-center gap-3">
+                    <div data-form-heading data-summary-tone="source" class="flex items-center gap-3">
                         <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-100 text-sm font-semibold text-sky-700">01</div>
                         <div>
                             <h3 class="text-lg font-semibold text-slate-900">Kategori / Periode</h3>
@@ -154,7 +154,7 @@
                 @if (! $isTuEdit)
                 @if (! $isEdit && ! $isTuEdit)
                     <section class="space-y-4" data-tax-format-panel="gu_ls">
-                        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div data-form-heading data-summary-tone="finance" class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div class="flex items-center gap-3">
                                 <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100 text-sm font-semibold text-emerald-700">02</div>
                                 <div>
@@ -262,7 +262,7 @@
                         </div>
                     </section>
                     <section class="space-y-4 hidden" data-tax-format-panel="tu">
-                        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div data-form-heading data-summary-tone="finance" class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div class="flex items-center gap-3">
                                 <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100 text-sm font-semibold text-emerald-700">02</div>
                                 <div>
@@ -296,7 +296,7 @@
                     </section>
                 @else
                     <section class="space-y-4">
-                        <div class="flex items-center gap-3">
+                        <div data-form-heading data-summary-tone="finance" class="flex items-center gap-3">
                             <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100 text-sm font-semibold text-emerald-700">02</div>
                             <div>
                                 <h3 class="text-lg font-semibold text-slate-900">Rincian Pajak</h3>
@@ -370,7 +370,7 @@
 
                 @if ($isTuEdit)
                     <section class="space-y-4">
-                        <div class="flex items-center gap-3">
+                        <div data-form-heading data-summary-tone="finance" class="flex items-center gap-3">
                             <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100 text-sm font-semibold text-emerald-700">02</div>
                             <div>
                                 <h3 class="text-lg font-semibold text-slate-900">Rincian Pajak TU</h3>

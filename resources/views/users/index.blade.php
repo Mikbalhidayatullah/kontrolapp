@@ -11,43 +11,43 @@
 
     <div class="space-y-6">
         <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            <x-ui.panel tag="article" data-summary-tone="info">
                 <p class="text-sm font-medium text-slate-500">Total User</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $users->count() }}</p>
                 <p class="mt-2 text-sm text-slate-500">Seluruh akun internal sistem</p>
-            </article>
-            <article class="rounded-3xl border border-rose-200 bg-gradient-to-br from-rose-50 to-white p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="history">
                 <p class="text-sm font-medium text-rose-700">Administrator</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $users->where('role', 'admin')->count() }}</p>
                 <p class="mt-2 text-sm text-slate-500">Akun dengan akses penuh</p>
-            </article>
-            <article class="rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 to-white p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="success">
                 <p class="text-sm font-medium text-sky-700">Bendahara</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $users->where('role', 'bendahara')->count() }}</p>
                 <p class="mt-2 text-sm text-slate-500">Akun operasional keuangan</p>
-            </article>
-            <article class="rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="finance">
                 <p class="text-sm font-medium text-amber-700">Verifikator</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $users->where('role', 'verifikator')->count() }}</p>
                 <p class="mt-2 text-sm text-slate-500">Akun verifikasi perjadin</p>
-            </article>
+            </x-ui.panel>
         </section>
 
-        <section class="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+        <x-ui.panel>
             <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <p class="text-sm font-medium text-sky-600">Administrator Panel</p>
                     <h2 class="mt-1 text-2xl font-semibold tracking-tight text-slate-900">Daftar dan kontrol user</h2>
                     <p class="mt-2 text-sm text-slate-500">Registrasi publik dimatikan. User baru hanya bisa dibuat dari halaman ini oleh administrator.</p>
                 </div>
-                <a href="{{ route('users.create') }}" class="inline-flex items-center justify-center rounded-2xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700">
+                <x-ui.button href="{{ route('users.create') }}">
                     Tambah User
-                </a>
+                </x-ui.button>
             </div>
 
-            <div class="mt-8 overflow-hidden rounded-3xl border border-slate-200">
-                <table class="min-w-full divide-y divide-slate-200 text-sm">
-                    <thead class="bg-slate-950 text-left text-slate-200">
+            <div class="ui-table-scroll mt-8 rounded-3xl border border-slate-200">
+                <x-ui.table>
+                    <x-slot:head>
                         <tr>
                             <th class="px-5 py-4 font-medium">Nama</th>
                             <th class="px-5 py-4 font-medium">Email</th>
@@ -56,8 +56,7 @@
                             <th class="px-5 py-4 font-medium">Dibuat</th>
                             <th class="px-5 py-4 font-medium">Aksi</th>
                         </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 bg-white">
+                    </x-slot:head>
                         @foreach ($users as $userItem)
                             <tr class="align-top hover:bg-slate-50/80">
                                 <td class="px-5 py-4">
@@ -94,9 +93,8 @@
                                 </td>
                             </tr>
                         @endforeach
-                    </tbody>
-                </table>
+                </x-ui.table>
             </div>
-        </section>
+        </x-ui.panel>
     </div>
 </x-layout>

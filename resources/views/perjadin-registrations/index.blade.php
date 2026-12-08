@@ -5,7 +5,7 @@
             <h2 class="text-xl font-semibold text-slate-900">Registrasi SPJ</h2>
             <a href="{{ route('perjadin-registrations.create') }}" class="rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700">Tambah Registrasi</a>
         </div>
-        <form method="GET" class="flex flex-wrap gap-3">
+        <form method="GET" class="workspace-filter">
             <input name="keyword" value="{{ $keyword }}" aria-label="Cari registrasi" placeholder="Nomor, bidang, tujuan, pengantar..." class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm" />
             <select name="status" aria-label="Status berkas" class="max-w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm">
                 <option value="">Semua status</option>

@@ -1,0 +1,42 @@
+@media screen {
+    .app-shell {
+        --workspace-table-header: #dbeafe;
+        --workspace-table-ink: #1e3a8a;
+    }
+
+    .app-shell main [data-page-content] table:not(dialog table) > thead {
+        background: var(--workspace-table-header);
+        color: var(--workspace-table-ink);
+    }
+    .app-shell main [data-page-content] table:not(dialog table) > thead th {
+        border-bottom: 2px solid #93c5fd;
+        color: inherit;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .app-shell main [data-page-content] table:not(.lrfk-table):not(dialog table) > tbody > tr:nth-child(even) {
+        background-color: #f0f7ff;
+    }
+    .app-shell main [data-page-content] table:not(.lrfk-table):not(dialog table) > tbody > tr > td {
+        border-bottom: 1px solid #d8e3f0;
+    }
+    .app-shell main [data-page-content] table:not(.lrfk-table):not(dialog table) > tbody > tr > td + td {
+        border-left: 1px solid #e1eaf4;
+    }
+    .app-shell main [data-page-content] table:not(.lrfk-table):not(dialog table) > tbody > tr:focus-within {
+        background-color: #dbeafe;
+    }
+    .app-shell main [data-page-content] table:not(.lrfk-table):not(dialog table) > tfoot {
+        border-top: 2px solid #93c5fd;
+        background-color: #e3edff;
+        color: #1e3a8a;
+        font-weight: 600;
+    }
+
+    @media (hover: hover) {
+        .app-shell main [data-page-content] table:not(.lrfk-table):not(dialog table) > tbody > tr:hover {
+            background-color: #dbeafe;
+        }
+    }
+}

@@ -11,7 +11,7 @@
             <input type="hidden" name="revision" value="{{ old('revision', $registration->revision) }}" />
             <p class="border-b border-slate-200 pb-4 text-lg font-semibold">Registrasi {{ $registration->number }} · Pemeriksaan ke-{{ $registration->revision + 1 }}</p>
         @endif
-        <section class="grid gap-5 md:grid-cols-2">
+        <section data-form-heading data-summary-tone="info" class="grid gap-5 md:grid-cols-2">
             <div class="md:col-span-2"><label for="description" class="text-sm font-medium">Uraian SPJ</label><textarea id="description" name="description" rows="2" maxlength="1000" required class="{{ $inputClass }}">{{ old('description', $registration?->description) }}</textarea></div>
             @foreach (['division' => ['Bidang', 150], 'destination' => ['Tujuan perjalanan', 200], 'deliverer_name' => ['Nama pengantar', 200]] as $name => [$label, $max])
                 <div><label for="{{ $name }}" class="text-sm font-medium">{{ $label }}</label><input id="{{ $name }}" name="{{ $name }}" value="{{ old($name, $registration?->{$name}) }}" required maxlength="{{ $max }}" class="{{ $inputClass }}" /></div>
@@ -21,7 +21,7 @@
             <div><p class="text-sm font-medium">Penginput pemeriksaan</p><p class="mt-2 rounded-lg border border-slate-200 bg-slate-100 px-3 py-3 text-sm">{{ auth()->user()->name }}</p></div>
         </section>
         <section>
-            <h2 class="mb-4 text-lg font-semibold">Pemeriksaan Bukti Asli</h2>
+            <h2 data-form-heading data-summary-tone="history" class="mb-4 text-lg font-semibold">Pemeriksaan Bukti Asli</h2>
             <div class="divide-y divide-slate-200 border-y border-slate-200">
                 @foreach (\App\Models\PerjadinRegistration::PROOFS as $key => $label)
                     <fieldset class="grid gap-3 py-4 md:grid-cols-[220px_1fr]">

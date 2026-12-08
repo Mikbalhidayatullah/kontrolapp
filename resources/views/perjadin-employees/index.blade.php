@@ -4,7 +4,7 @@
         <div class="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 lg:flex-row lg:items-end">
             <p class="text-sm text-slate-500">{{ number_format($employees->total(), 0, ',', '.') }} pegawai</p>
             <a href="{{ route('perjadin-employees.create') }}" class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"><span aria-hidden="true">+</span>Tambahkan Rekening</a>
-            <form method="GET" action="{{ route('perjadin-employees.index') }}" class="flex w-full flex-wrap gap-2 lg:w-auto">
+            <form method="GET" action="{{ route('perjadin-employees.index') }}" class="workspace-filter w-full lg:w-auto">
                 <label for="account-status" class="sr-only">Status rekening</label>
                 <select id="account-status" name="status" class="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm"><option value="active" @selected($accountStatus === 'active')>Aktif</option><option value="archived" @selected($accountStatus === 'archived')>Arsip</option></select>
                 <label for="account-keyword" class="sr-only">Cari rekening pegawai</label>

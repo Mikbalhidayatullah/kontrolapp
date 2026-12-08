@@ -1,0 +1,46 @@
+@media screen {
+    .app-shell main [data-page-content] .ui-panel {
+        min-width: 0;
+        border: 1px solid var(--summary-border, #d4d4d4);
+        border-radius: 8px;
+        background: var(--summary-surface, #fff);
+        padding: 20px;
+        box-shadow: none;
+    }
+    .app-shell main [data-page-content] .ui-panel[data-summary-tone] {
+        border-left: 4px solid var(--summary-accent);
+    }
+    .app-shell main .ui-panel > p:first-child {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+    .app-shell main .ui-panel > p:nth-child(2) {
+        overflow-wrap: anywhere;
+        font-variant-numeric: tabular-nums;
+    }
+    .app-shell main .ui-detail [data-print-section] > [data-form-heading] {
+        margin: -24px -24px 0;
+    }
+    .app-shell main .ui-detail [data-print-section] > .grid > div {
+        border: 0;
+        border-bottom: 1px solid #d4d4d4;
+        border-radius: 0;
+        background: transparent;
+        padding: 12px 0;
+    }
+    .app-shell main .ui-detail [data-print-section] p.text-xs {
+        color: #525252;
+        letter-spacing: 0;
+        text-transform: none;
+        font-size: 13px;
+        font-weight: 500;
+    }
+    .app-shell main .ui-table-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    @media (max-width: 639px) {
+        .app-shell main [data-page-content] .ui-panel { padding: 16px; }
+    }
+}

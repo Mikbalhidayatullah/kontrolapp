@@ -1,0 +1,70 @@
+@media screen {
+    .app-shell [data-summary-tone="info"], .app-shell [data-summary-tone="sky"] {
+        --summary-surface: #dbeafe;
+        --summary-border: #93c5fd;
+        --summary-accent: #2563eb;
+    }
+    .app-shell [data-summary-tone="finance"], .app-shell [data-summary-tone="amber"] {
+        --summary-surface: #fef3c7;
+        --summary-border: #fcd34d;
+        --summary-accent: #a16207;
+    }
+    .app-shell [data-summary-tone="success"], .app-shell [data-summary-tone="emerald"] {
+        --summary-surface: #dcfce7;
+        --summary-border: #86efac;
+        --summary-accent: #15803d;
+    }
+    .app-shell [data-summary-tone="history"] {
+        --summary-surface: #ede9fe;
+        --summary-border: #c4b5fd;
+        --summary-accent: #7c3aed;
+    }
+    .app-shell [data-summary-tone="expense"], .app-shell [data-summary-tone="rose"] {
+        --summary-surface: #fee2e2;
+        --summary-border: #fca5a5;
+        --summary-accent: #b91c1c;
+    }
+    .app-shell [data-summary-tone="source"], .app-shell [data-summary-tone="teal"] {
+        --summary-surface: #ccfbf1;
+        --summary-border: #5eead4;
+        --summary-accent: #0f766e;
+    }
+    .app-shell [data-summary-tone="context"] {
+        --summary-surface: #f0f0f0;
+        --summary-border: #d4d4d4;
+        --summary-accent: #595959;
+    }
+    .app-shell main [data-page-content] [data-summary-tone]:not([data-group]),
+    .app-shell main [data-page-content] .dashboard-summary[data-summary-tone] {
+        background-image: none;
+        background-color: var(--summary-surface, #f5f5f5);
+        border-color: var(--summary-border, #d4d4d4);
+        border-left: 3px solid var(--summary-accent, #595959);
+    }
+    .app-shell main [data-page-content] [data-summary-tone] > :is(dt, p:first-child) {
+        color: #404040;
+    }
+    .app-shell main .dashboard-metrics [data-summary-tone],
+    .app-shell main .dashboard-summary[data-summary-tone] {
+        padding: 14px 16px;
+        border-radius: 8px;
+    }
+
+    .app-shell main [data-page-content] [data-form-heading] {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--summary-border);
+    }
+    .app-shell main [data-page-content] [data-form-heading] .h-10.w-10 {
+        flex-shrink: 0;
+        border: 1px solid var(--summary-border);
+        border-radius: 6px;
+        background-color: #fff;
+        color: var(--summary-accent);
+    }
+    .app-shell main [data-page-content] [data-form-heading] > div {
+        min-width: 0;
+    }
+    @media (max-width: 639px) {
+        .app-shell main [data-page-content] [data-form-heading] { padding: 12px; }
+    }
+}

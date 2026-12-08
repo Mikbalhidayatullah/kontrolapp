@@ -3,7 +3,7 @@
 
     <div class="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
         <section class="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-            <div class="border-b border-slate-200 pb-6">
+            <div data-form-heading data-summary-tone="info" class="border-b border-slate-200 pb-6">
                 <p class="text-sm font-medium text-sky-600">Edit User</p>
                 <h2 class="mt-1 text-2xl font-semibold tracking-tight text-slate-900">{{ $userData->name }}</h2>
                 <p class="mt-2 text-sm text-slate-500">Perbarui role, email, password, atau status akun tanpa mengubah alur login publik.</p>
@@ -15,12 +15,12 @@
 
                 <div>
                     <label for="name" class="block text-sm font-medium text-slate-700">Nama Lengkap</label>
-                    <input id="name" type="text" name="name" value="{{ old('name', $userData->name) }}" required class="mt-2 block w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100" />
+                    <x-ui.input id="name" type="text" name="name" value="{{ old('name', $userData->name) }}" required />
                 </div>
 
                 <div>
                     <label for="email" class="block text-sm font-medium text-slate-700">Email</label>
-                    <input id="email" type="email" name="email" value="{{ old('email', $userData->email) }}" required class="mt-2 block w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100" />
+                    <x-ui.input id="email" type="email" name="email" value="{{ old('email', $userData->email) }}" required />
                 </div>
 
                 <div>
@@ -35,12 +35,12 @@
                 <div class="grid gap-5 md:grid-cols-2">
                     <div>
                         <label for="password" class="block text-sm font-medium text-slate-700">Password Baru</label>
-                        <input id="password" type="password" name="password" class="mt-2 block w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100" />
+                        <x-ui.input id="password" type="password" name="password" />
                         <p class="mt-2 text-xs text-slate-400">Kosongkan bila tidak ingin mengganti password.</p>
                     </div>
                     <div>
                         <label for="password_confirmation" class="block text-sm font-medium text-slate-700">Konfirmasi Password Baru</label>
-                        <input id="password_confirmation" type="password" name="password_confirmation" class="mt-2 block w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100" />
+                        <x-ui.input id="password_confirmation" type="password" name="password_confirmation" />
                     </div>
                 </div>
 
@@ -53,9 +53,9 @@
                     <a href="{{ route('users.index') }}" class="inline-flex items-center justify-center rounded-2xl border border-slate-200 px-5 py-3 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50">
                         Kembali
                     </a>
-                    <button type="submit" class="inline-flex items-center justify-center rounded-2xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700">
+                    <x-ui.button type="submit">
                         Update User
-                    </button>
+                    </x-ui.button>
                 </div>
             </form>
         </section>

@@ -7,26 +7,26 @@
 
     <div class="space-y-6">
         <section class="grid gap-4 lg:grid-cols-4">
-            <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            <x-ui.panel tag="article" data-summary-tone="finance">
                 <p class="text-sm font-medium text-slate-500">Belum Dicetak</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $summary['groupCount'] }}</p>
                 <p class="mt-2 text-sm text-slate-500">Kelompok surat tugas menunggu cetak</p>
-            </article>
-            <article class="rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 to-white p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="info">
                 <p class="text-sm font-medium text-sky-700">Penerima</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $summary['entryCount'] }}</p>
                 <p class="mt-2 text-sm text-slate-500">Perjadin belum dicetak</p>
-            </article>
-            <article class="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="source">
                 <p class="text-sm font-medium text-emerald-700">Nominal Belum Dicetak</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">Rp {{ number_format($summary['grandTotal'], 0, ',', '.') }}</p>
                 <p class="mt-2 text-sm text-slate-500">{{ $periodLabel }}</p>
-            </article>
-            <article class="rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5 shadow-sm">
+            </x-ui.panel>
+            <x-ui.panel tag="article" data-summary-tone="success">
                 <p class="text-sm font-medium text-amber-700">Sudah Dicetak</p>
                 <p class="mt-3 text-3xl font-semibold text-slate-900">{{ $summary['printedGroupCount'] }}</p>
                 <p class="mt-2 text-sm text-slate-500">Rp {{ number_format($summary['printedGrandTotal'], 0, ',', '.') }}</p>
-            </article>
+            </x-ui.panel>
         </section>
 
         <section class="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
@@ -38,20 +38,20 @@
                 </div>
 
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-                    <form action="{{ route('perjadin-payments.index') }}" method="GET" data-auto-submit-filter class="flex flex-col gap-3 sm:flex-row sm:items-center">
-                        <select name="month" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100">
+                    <form action="{{ route('perjadin-payments.index') }}" method="GET" data-auto-submit-filter class="workspace-filter">
+                        <select name="month" aria-label="Bulan pembayaran" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100">
                             <option value="" @selected($currentPeriod['month'] === null)>Semua bulan</option>
                             @foreach ($monthOptions as $month)
                                 <option value="{{ $month['value'] }}" @selected($currentPeriod['month'] === $month['value'])>{{ $month['label'] }}</option>
                             @endforeach
                         </select>
-                        <select name="year" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100">
+                        <select name="year" aria-label="Tahun pembayaran" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100">
                             <option value="" @selected($currentPeriod['year'] === null)>Semua tahun</option>
                             @foreach ($yearOptions as $year)
                                 <option value="{{ $year }}" @selected($currentPeriod['year'] === $year)>{{ $year }}</option>
                             @endforeach
                         </select>
-                        <input type="text" name="keyword" value="{{ $selectedKeyword }}" placeholder="Cari nama, surat tugas, tujuan..." data-auto-submit-control data-auto-submit-delay="450" class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 sm:w-72" />
+                        <input type="text" name="keyword" aria-label="Cari nama, surat tugas, atau tujuan" value="{{ $selectedKeyword }}" placeholder="Cari nama, surat tugas, tujuan..." data-auto-submit-control data-auto-submit-delay="450" class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 sm:w-72" />
                         @if ($selectedKeyword !== '' || $currentPeriod['month'] !== null || $currentPeriod['year'] !== null)
                             <a href="{{ route('perjadin-payments.index') }}" class="inline-flex items-center justify-center rounded-2xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-500 transition hover:border-slate-300 hover:text-slate-700">
                                 Reset
@@ -212,16 +212,15 @@
 
                                     <div class="overflow-hidden rounded-3xl border border-slate-200">
                                         <div class="overflow-x-auto">
-                                            <table class="min-w-full divide-y divide-slate-200 text-sm">
-                                                <thead class="bg-slate-950 text-left text-slate-200">
+                                            <x-ui.table>
+                        <x-slot:head>
                                                     <tr>
                                                         <th class="px-4 py-3 font-medium">Nama</th>
                                                         <th class="px-4 py-3 font-medium">Golongan</th>
                                                         <th class="px-4 py-3 font-medium">Asal Instansi</th>
                                                         <th class="px-4 py-3 font-medium">Total</th>
                                                     </tr>
-                                                </thead>
-                                                <tbody class="divide-y divide-slate-100 bg-white">
+                                                </x-slot:head>
                                                     @foreach ($group['entries'] as $entry)
                                                         <tr>
                                                             <td class="px-4 py-3 align-top">
@@ -233,8 +232,7 @@
                                                             <td class="px-4 py-3 align-top font-semibold text-slate-900">Rp {{ number_format($entry->grand_total, 0, ',', '.') }}</td>
                                                         </tr>
                                                     @endforeach
-                                                </tbody>
-                                            </table>
+                                                </x-ui.table>
                                         </div>
                                     </div>
                                 </div>

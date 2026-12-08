@@ -3,15 +3,15 @@
 
     @php
         $accentStyles = [
-            'sky' => 'from-sky-500/15 to-sky-100 border-sky-200 text-sky-600',
-            'emerald' => 'from-emerald-500/15 to-emerald-100 border-emerald-200 text-emerald-600',
-            'amber' => 'from-amber-500/15 to-amber-100 border-amber-200 text-amber-600',
-            'rose' => 'from-rose-500/15 to-rose-100 border-rose-200 text-rose-600',
-            'teal' => 'from-teal-500/15 to-teal-100 border-teal-200 text-teal-600',
+            'sky' => 'border-l-sky-500',
+            'emerald' => 'border-l-emerald-500',
+            'amber' => 'border-l-amber-500',
+            'rose' => 'border-l-rose-500',
+            'teal' => 'border-l-teal-500',
         ];
     @endphp
 
-    <div class="space-y-6">
+    <div class="dashboard-page space-y-6">
         <section class="rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
@@ -19,13 +19,13 @@
                     <h2 class="mt-1 text-xl font-semibold text-slate-900">Pilih bulan rekap</h2>
                     <p class="mt-1 text-sm text-slate-500">Dashboard, lembar kontrol, dan dana saving akan membaca data sesuai bulan dan tahun yang kamu pilih.</p>
                 </div>
-                <form method="GET" action="{{ route('dashboard') }}" data-auto-submit-filter class="grid gap-3 sm:grid-cols-[minmax(0,220px)_minmax(0,180px)]">
-                    <select name="month" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
+                <form method="GET" action="{{ route('dashboard') }}" data-auto-submit-filter class="workspace-filter">
+                    <select name="month" aria-label="Bulan rekap" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
                         @foreach ($monthOptions as $option)
                             <option value="{{ $option['value'] }}" @selected($currentPeriod['month'] === $option['value'])>{{ $option['label'] }}</option>
                         @endforeach
                     </select>
-                    <select name="year" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
+                    <select name="year" aria-label="Tahun rekap" data-auto-submit-control class="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100">
                         @foreach ($yearOptions as $yearOption)
                             <option value="{{ $yearOption }}" @selected($currentPeriod['year'] === $yearOption)>{{ $yearOption }}</option>
                         @endforeach
@@ -34,95 +34,95 @@
             </div>
         </section>
 
-        <section class="grid gap-6 xl:grid-cols-[1.7fr_1fr]">
-            <div class="overflow-hidden rounded-[28px] bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 p-6 text-white shadow-xl shadow-slate-900/15 sm:p-8">
+        <section class="dashboard-overview grid gap-8 xl:grid-cols-[1.7fr_1fr]">
+            <div class="dashboard-context">
                 <div class="space-y-6">
-                    <div class="max-w-2xl">
-                        <span class="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium tracking-[0.22em] text-sky-100 uppercase">
+                    <div class="dashboard-period-heading">
+                        <span class="text-sm font-medium text-slate-500">
                             Rekap Bulanan
                         </span>
-                        <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                            Dashboard rekap {{ $periodLabel }} untuk tabel kontrol dan saving.
+                        <h2 class="mt-2 font-semibold text-slate-900">
+                            Rekap {{ $periodLabel }}
                         </h2>
-                        <div class="mt-6 flex flex-wrap items-center gap-3">
-                            <a href="{{ route('lembar-kontrol', ['month' => $currentPeriod['month'], 'year' => $currentPeriod['year']]) }}" class="inline-flex items-center justify-center rounded-2xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-100">
+                        <div class="mt-4 flex flex-wrap items-center gap-3">
+                            <a href="{{ route('lembar-kontrol', ['month' => $currentPeriod['month'], 'year' => $currentPeriod['year']]) }}" class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700">
                                 Lihat Lembar Kontrol
                             </a>
-                            <a href="{{ route('lrfk.index') }}" class="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10">
+                            <a href="{{ route('lrfk.index') }}" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
                                 Buka LRFK
                             </a>
                             @if (auth()->user()->isAdmin())
-                                <a href="{{ route('users.index') }}" class="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10">
+                                <a href="{{ route('users.index') }}" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
                                     Kelola User
                                 </a>
                             @endif
                         </div>
                     </div>
 
-                    <div class="grid gap-3 sm:grid-cols-3">
-                        <div class="rounded-2xl border border-white/10 bg-white/10 px-4 py-4 backdrop-blur">
-                            <p class="text-xs uppercase tracking-[0.2em] text-slate-300">Transaksi</p>
-                            <p class="mt-2 text-2xl font-semibold">{{ $stats['transactionCount'] }}</p>
-                            <p class="mt-1 text-xs text-slate-300">Data {{ $periodLabel }} yang terbaca</p>
+                    <div class="dashboard-metrics grid gap-3 sm:grid-cols-3">
+                        <div data-summary-tone="info">
+                            <p class="text-sm text-slate-500">Transaksi</p>
+                            <p class="mt-2 text-2xl font-semibold text-slate-900">{{ $stats['transactionCount'] }}</p>
+                            <p class="mt-1 text-xs text-slate-500">Data {{ $periodLabel }} yang terbaca</p>
                         </div>
-                        <div class="rounded-2xl border border-white/10 bg-white/10 px-4 py-4 backdrop-blur">
-                            <p class="text-xs uppercase tracking-[0.2em] text-slate-300">Sumber Aktif</p>
-                            <p class="mt-2 text-2xl font-semibold">{{ $stats['activeFundSources'] }}</p>
-                            <p class="mt-1 text-xs text-slate-300">Sumber dana dengan transaksi</p>
+                        <div data-summary-tone="source">
+                            <p class="text-sm text-slate-500">Sumber Aktif</p>
+                            <p class="mt-2 text-2xl font-semibold text-slate-900">{{ $stats['activeFundSources'] }}</p>
+                            <p class="mt-1 text-xs text-slate-500">Sumber dana dengan transaksi</p>
                         </div>
-                        <div class="rounded-2xl border border-white/10 bg-white/10 px-4 py-4 backdrop-blur">
-                            <p class="text-xs uppercase tracking-[0.2em] text-slate-300">Sumber Tertinggi</p>
-                            <p class="mt-2 text-lg font-semibold">{{ $stats['topSource'] }}</p>
-                            <p class="mt-1 text-xs text-slate-300">Rp {{ number_format($stats['topSourceAmount'], 0, ',', '.') }}</p>
+                        <div data-summary-tone="history">
+                            <p class="text-sm text-slate-500">Sumber Tertinggi</p>
+                            <p class="mt-2 text-lg font-semibold text-slate-900">{{ $stats['topSource'] }}</p>
+                            <p class="mt-1 text-xs text-slate-500">Rp {{ number_format($stats['topSourceAmount'], 0, ',', '.') }}</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="mt-8 grid gap-4 md:grid-cols-2">
-                    <div class="rounded-3xl border border-white/10 bg-white/8 p-5 backdrop-blur">
+                <div class="dashboard-balances grid gap-6 md:grid-cols-2">
+                    <div data-summary-tone="source" class="dashboard-balance">
                         <div class="flex items-center justify-between text-sm">
-                            <span class="text-slate-300">Status Saving terhadap Pemakaian Keseluruhan</span>
-                            <span class="font-medium {{ $tableTwo['ending_balance'] >= 0 ? 'text-emerald-300' : 'text-rose-300' }}">
+                            <span class="text-slate-600">Status Saving terhadap Pemakaian Keseluruhan</span>
+                            <span class="font-semibold {{ $tableTwo['ending_balance'] >= 0 ? 'text-emerald-700' : 'text-rose-700' }}">
                                 Rp {{ number_format($tableTwo['ending_balance'], 0, ',', '.') }}
                             </span>
                         </div>
-                        <div class="mt-3 h-3 overflow-hidden rounded-full bg-white/10">
-                            <div class="h-full rounded-full bg-gradient-to-r from-cyan-300 via-sky-400 to-emerald-300" style="width: {{ min(100, max(10, (int) round(($tableTwo['overall_usage'] / max($tableTwo['total_saving'], 1)) * 100))) }}%"></div>
+                        <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200">
+                            <div class="h-full rounded-full bg-sky-600" style="width: {{ min(100, max(10, (int) round(($tableTwo['overall_usage'] / max($tableTwo['total_saving'], 1)) * 100))) }}%"></div>
                         </div>
-                        <p class="mt-3 text-sm text-slate-300">Tabel 2 membandingkan total dana saving dengan pemakaian keseluruhan pada {{ $periodLabel }}.</p>
+                        <p class="mt-3 text-sm text-slate-500">Tabel 2 membandingkan total dana saving dengan pemakaian keseluruhan pada {{ $periodLabel }}.</p>
                     </div>
 
-                    <div class="rounded-3xl border border-white/10 bg-white/8 p-5 backdrop-blur">
+                    <div data-summary-tone="finance" class="dashboard-balance">
                         <div class="flex items-center justify-between text-sm">
-                            <span class="text-slate-300">Status Saving terhadap Pemakaian Saving</span>
-                            <span class="font-medium {{ $tableThree['ending_balance'] >= 0 ? 'text-emerald-300' : 'text-rose-300' }}">
+                            <span class="text-slate-600">Status Saving terhadap Pemakaian Saving</span>
+                            <span class="font-semibold {{ $tableThree['ending_balance'] >= 0 ? 'text-emerald-700' : 'text-rose-700' }}">
                                 Rp {{ number_format($tableThree['ending_balance'], 0, ',', '.') }}
                             </span>
                         </div>
                         <div class="mt-4 grid gap-3 sm:grid-cols-3">
                             <div>
-                                <p class="text-xs uppercase tracking-[0.16em] text-slate-400">Saving Aktif</p>
-                                <p class="mt-1 text-lg font-semibold">{{ $stats['savingSourcesActive'] }}</p>
+                                <p class="text-xs text-slate-500">Saving Aktif</p>
+                                <p class="mt-1 text-lg font-semibold text-slate-900">{{ $stats['savingSourcesActive'] }}</p>
                             </div>
                             <div>
-                                <p class="text-xs uppercase tracking-[0.16em] text-slate-400">Pengurangan Saving</p>
-                                <p class="mt-1 text-lg font-semibold">{{ $stats['reductionCount'] }}</p>
+                                <p class="text-xs text-slate-500">Pengurangan Saving</p>
+                                <p class="mt-1 text-lg font-semibold text-slate-900">{{ $stats['reductionCount'] }}</p>
                             </div>
                             <div>
-                                <p class="text-xs uppercase tracking-[0.16em] text-slate-400">Tabel 3</p>
-                                <p class="mt-1 text-lg font-semibold">Rp {{ number_format($tableThree['saving_usage'], 0, ',', '.') }}</p>
+                                <p class="text-xs text-slate-500">Tabel 3</p>
+                                <p class="mt-1 text-lg font-semibold text-slate-900">Rp {{ number_format($tableThree['saving_usage'], 0, ',', '.') }}</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
+            <div class="dashboard-figures grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
                 @foreach ($summaryCards as $card)
-                    <article class="rounded-3xl border bg-gradient-to-br p-5 shadow-sm {{ $accentStyles[$card['accent']] ?? 'from-slate-200 to-white border-slate-200 text-slate-700' }}">
+                    <article data-summary-tone="{{ $card['accent'] }}" class="dashboard-summary rounded-lg border border-slate-200 bg-white p-5 {{ $accentStyles[$card['accent']] ?? 'border-l-slate-400' }}">
                         <p class="text-sm font-medium text-slate-600">{{ $card['label'] }}</p>
                         <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">Rp {{ number_format($card['amount'], 0, ',', '.') }}</p>
-                        <div class="mt-4 inline-flex rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-slate-700">
+                        <div class="mt-2 text-xs text-slate-500">
                             {{ $card['caption'] }}
                         </div>
                     </article>
@@ -146,16 +146,15 @@
 
                 <div class="mt-6 overflow-hidden rounded-3xl border border-slate-200">
                     <div class="overflow-x-auto">
-                        <table class="min-w-full divide-y divide-slate-200 text-sm">
-                            <thead class="bg-slate-950 text-left text-slate-200">
+                        <x-ui.table>
+                        <x-slot:head>
                                 <tr>
                                     <th class="px-5 py-4 font-medium">Keterangan</th>
                                     <th class="px-5 py-4 font-medium">Hutang</th>
                                     <th class="px-5 py-4 font-medium">Lunas</th>
                                     <th class="px-5 py-4 font-medium">Total</th>
                                 </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100 bg-white">
+                            </x-slot:head>
                                 @foreach ($tableOne as $row)
                                     <tr>
                                         <td class="px-5 py-4 font-semibold text-slate-900">{{ $row['source'] }}</td>
@@ -298,7 +297,7 @@
                                 </div>
                             </div>
                             <div class="mt-4 h-3 overflow-hidden rounded-full bg-slate-100">
-                                <div class="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-300" style="width: {{ min(100, max(0, $row['usage_percent'])) }}%"></div>
+                                <div class="h-full rounded-full bg-sky-600" style="width: {{ min(100, max(0, $row['usage_percent'])) }}%"></div>
                             </div>
                         </div>
                     @empty
@@ -353,8 +352,7 @@
                                         <td colspan="5" class="px-5 py-8 text-center text-slate-500">Belum ada transaksi saving yang terbaca pada periode {{ $periodLabel }}.</td>
                                     </tr>
                                 @endforelse
-                            </tbody>
-                        </table>
+                            </x-ui.table>
                     </div>
                 </div>
             </article>
