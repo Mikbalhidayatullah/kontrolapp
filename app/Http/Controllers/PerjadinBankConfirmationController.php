@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\PerjadinEmployee;
 use App\Services\PerjadinEmployeeService;
-use App\Services\PerjadinPaymentExcelExporter;
+use App\Services\PerjadinBankTransferExcelExporter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -50,7 +50,7 @@ class PerjadinBankConfirmationController extends Controller
         return view('perjadin-payments.confirm', ['title' => 'Konfirmasi Rekening Penerima', 'confirmationToken' => $token, 'recipients' => $recipients, 'grandTotal' => $groups->sum('total'), 'banks' => PerjadinEmployee::whereNotNull('bank_name')->distinct()->orderBy('bank_name')->pluck('bank_name')->merge(['BPD MALUKU', 'BCA', 'BNI', 'BRI', 'BTN', 'Mandiri', 'BSI'])->unique()->sort()->values()]);
     }
 
-    public function download(Request $request, PerjadinPaymentExcelExporter $exporter): BinaryFileResponse|RedirectResponse
+    public function download(Request $request, PerjadinBankTransferExcelExporter $exporter): BinaryFileResponse|RedirectResponse
     {
         $token = $request->input('confirmation_token');
         try {
@@ -87,8 +87,12 @@ class PerjadinBankConfirmationController extends Controller
             }
             $data = $request->validate([
                 'confirmed' => ['accepted'],
+                'transfer' => ['sometimes', 'array:heading,clearing_heading,date'],
+                'transfer.heading' => ['sometimes', 'required', 'string', 'max:255'],
+                'transfer.clearing_heading' => ['sometimes', 'required', 'string', 'max:255'],
+                'transfer.date' => ['sometimes', 'required', 'date_format:Y-m-d'],
                 'recipients' => ['required', 'array', 'size:'.$entries->count()],
-                'recipients.*' => ['required', 'array:employee_id,nip,bank_version,bank_account_name,bank_account_number,bank_name,link_confirmed'],
+                'recipients.*' => ['required', 'array:employee_id,nip,bank_version,bank_account_name,bank_account_number,bank_name,link_confirmed,bank_deduction,clearing,account_code'],
                 'recipients.*.employee_id' => ['nullable', 'integer', Rule::exists('perjadin_employees', 'id')],
                 'recipients.*.nip' => ['nullable', 'string', 'regex:/^\d{18}$/D'],
                 'recipients.*.bank_version' => ['required', 'integer', 'min:0'],
@@ -96,6 +100,9 @@ class PerjadinBankConfirmationController extends Controller
                 'recipients.*.bank_account_number' => ['nullable', 'string', 'regex:/^\d{6,34}$/D'],
                 'recipients.*.bank_name' => ['nullable', 'string', 'max:100'],
                 'recipients.*.link_confirmed' => ['sometimes', 'accepted'],
+                'recipients.*.bank_deduction' => ['nullable', 'integer', 'min:0'],
+                'recipients.*.clearing' => ['sometimes', 'boolean'],
+                'recipients.*.account_code' => ['nullable', 'string', 'max:64', 'regex:/^[0-9]+(?:\.[0-9]+)*$/D'],
             ], ['confirmed.accepted' => 'Setujui hasil pemeriksaan rekening sebelum mengunduh.', 'recipients.*.nip.regex' => 'NIP harus tepat 18 angka.', 'recipients.*.bank_account_number.regex' => 'Rekening harus berupa 6-34 angka tanpa spasi.']);
             foreach (array_keys($data['recipients']) as $key) {
                 if (! ctype_digit((string) $key) || (string) (int) $key !== (string) $key || (int) $key < 1) {
@@ -110,6 +117,9 @@ class PerjadinBankConfirmationController extends Controller
             }
             $perNip = [];
             foreach ($data['recipients'] as $id => $recipient) {
+                if ((int) ($recipient['bank_deduction'] ?? 0) > (int) $entries[$id]->grand_total) {
+                    throw ValidationException::withMessages(['recipients.'.$id.'.bank_deduction' => 'Potongan bank tidak boleh melebihi bruto penerima.']);
+                }
                 if (! $this->bankFieldsAreBlank($recipient)) {
                     $missing = [];
                     foreach (['nip' => 'NIP', 'bank_account_name' => 'Nama pemilik rekening', 'bank_account_number' => 'Nomor rekening', 'bank_name' => 'Nama bank'] as $field => $label) {
@@ -163,11 +173,11 @@ class PerjadinBankConfirmationController extends Controller
                     $saved[$recipient['nip']] = $service->saveBank($entry, $recipient, $request->user());
                 }
 
-                return $exporter->export($groups, ['month' => now()->month, 'year' => now()->year, 'label' => now()->translatedFormat('F')]);
+                return $exporter->export($groups, [...($data['transfer'] ?? []), 'recipients' => $data['recipients']]);
             }, 3);
             $request->session()->forget('payment_bank_confirmations.'.$token);
 
-            return response()->download($path, 'daftar-penerimaan-perjadin-'.now()->format('Ymd-His').'.xlsx', ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Cache-Control' => 'private, no-store'])->deleteFileAfterSend(true);
+            return response()->download($path, 'pemindahbukuan-perjadin-'.now()->format('Ymd-His').'.xlsx', ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Cache-Control' => 'private, no-store'])->deleteFileAfterSend(true);
         } catch (ValidationException $e) {
             if (is_string($token) && ! isset($e->errors()['confirmation_token'])) {
                 return redirect()->route('perjadin-payments.confirm.show', $token)->withErrors($e->errors())->withInput($request->except('recipient_payload'));

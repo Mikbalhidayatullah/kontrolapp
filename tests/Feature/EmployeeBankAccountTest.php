@@ -85,9 +85,9 @@ class EmployeeBankAccountTest extends TestCase
         $zip->open($response->baseResponse->getFile()->getPathname());
         $xml = $zip->getFromName('xl/worksheets/sheet1.xml');
         $this->assertStringContainsString('0012345678', $xml);
-        $this->assertStringContainsString('Nama Pemilik Rekening', $xml);
-        $this->assertStringContainsString('Nama Bank', $xml);
-        $this->assertStringContainsString('Tanda Tangan', $xml);
+        $this->assertStringContainsString('NO.REKENING', $xml);
+        $this->assertStringContainsString('BANK', $xml);
+        $this->assertStringContainsString('NETTO', $xml);
         $this->assertSame(1, substr_count($xml, '0012345678'));
         $zip->close();
         unlink($response->baseResponse->getFile()->getPathname());
@@ -293,7 +293,7 @@ class EmployeeBankAccountTest extends TestCase
             if ((string) $cells[1]->children($ns)->is->t !== $first->executor_name) {
                 continue;
             }
-            foreach ([16, 17, 18] as $column) {
+            foreach ([2, 3] as $column) {
                 $this->assertSame('', (string) $cells[$column]->children($ns)->is->t);
             }
             $count++;

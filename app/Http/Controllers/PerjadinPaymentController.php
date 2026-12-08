@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\PerjadinEntry;
 use App\Models\PerjadinPaymentGroup;
-use App\Services\PerjadinPaymentExcelExporter;
+use App\Services\PerjadinBankTransferExcelExporter;
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use Illuminate\Http\RedirectResponse;
@@ -119,7 +119,7 @@ class PerjadinPaymentController extends Controller
         ])->with('status', $updated > 0 ? 'Status cetak surat tugas berhasil dibatalkan.' : 'Tidak ada status cetak yang perlu dibatalkan.');
     }
 
-    public function exportExcel(Request $request, PerjadinPaymentExcelExporter $exporter): BinaryFileResponse|RedirectResponse
+    public function exportExcel(Request $request, PerjadinBankTransferExcelExporter $exporter): BinaryFileResponse|RedirectResponse
     {
         return app(PerjadinBankConfirmationController::class)->download($request, $exporter);
     }
@@ -180,7 +180,7 @@ class PerjadinPaymentController extends Controller
         }
 
         $query = PerjadinEntry::query()
-            ->with('employee')
+            ->with(['employee', 'lrfkEntry:id,kode_rekening'])
             ->whereNull('paid_at')
             ->where(function ($query) use ($paymentGroups): void {
                 foreach ($paymentGroups as $paymentGroup) {
