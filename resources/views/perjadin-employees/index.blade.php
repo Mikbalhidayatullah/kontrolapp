@@ -16,13 +16,16 @@
         <div class="overflow-x-auto border border-slate-200 bg-white" tabindex="0" role="region" aria-label="Daftar rekening pegawai">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="bg-slate-950 text-left text-slate-100"><tr>
-                    @foreach (['Pegawai / NIP', 'Instansi', 'Nama Pemilik Rekening', 'Nomor Rekening', 'Bank', 'Aksi'] as $label)<th scope="col" class="whitespace-nowrap px-4 py-3 font-medium">{{ $label }}</th>@endforeach
+                    @foreach (['Pegawai / NIP', 'Status Pegawai', 'Instansi', 'Bidang / Unit Kerja', 'Jabatan', 'Nama Pemilik Rekening', 'Nomor Rekening', 'Bank', 'Aksi'] as $label)<th scope="col" class="whitespace-nowrap px-4 py-3 font-medium">{{ $label }}</th>@endforeach
                 </tr></thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($employees as $employee)
                         <tr class="hover:bg-slate-50">
                             <td class="min-w-52 px-4 py-3 align-top"><p class="font-semibold text-slate-900">{{ $employee->name }}</p><p class="mt-1 whitespace-nowrap text-xs text-slate-500">{{ $employee->nip }}</p></td>
+                            <td class="whitespace-nowrap px-4 py-3 align-top">{{ $employee->employee_status ?: 'Belum diisi' }}</td>
                             <td class="min-w-40 px-4 py-3 align-top text-slate-600">{{ $employee->institution ?: '-' }}</td>
+                            <td class="min-w-48 px-4 py-3 align-top">{{ $employee->division_name ?: '-' }}</td>
+                            <td class="min-w-48 px-4 py-3 align-top">{{ $employee->position_name ?: '-' }}</td>
                             <td class="min-w-48 px-4 py-3 align-top">{{ $employee->bank_account_name ?: '-' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 align-top font-medium">{{ $employee->bank_account_number ?: '-' }}</td>
                             <td class="min-w-36 px-4 py-3 align-top">{{ $employee->bank_name ?: '-' }}</td>
@@ -47,7 +50,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="6" class="px-5 py-10 text-center text-slate-500">Tidak ada rekening pegawai yang sesuai.</td></tr>
+                        <tr><td colspan="9" class="px-5 py-10 text-center text-slate-500">Tidak ada rekening pegawai yang sesuai.</td></tr>
                     @endforelse
                 </tbody>
             </table>

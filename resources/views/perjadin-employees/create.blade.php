@@ -6,6 +6,7 @@
     @endphp
     <form data-form-heading data-summary-tone="info" method="POST" action="{{ route('perjadin-employees.store') }}" class="mx-auto max-w-3xl space-y-5">
         @csrf
+        @include('perjadin-employees.profile-fields')
         <div class="grid gap-5 sm:grid-cols-2">
             <div><label for="name" class="text-sm font-medium">Nama Pegawai</label><input id="name" name="name" type="text" required maxlength="255" value="{{ $oldScalar('name') }}" class="{{ $inputClass }}" />@error('name')<p class="mt-1 text-sm text-rose-700">{{ $message }}</p>@enderror</div>
             <div><label for="nip" class="text-sm font-medium">NIP</label><input id="nip" name="nip" type="text" inputmode="numeric" required maxlength="64" value="{{ $oldScalar('nip') }}" class="{{ $inputClass }}" />@error('nip')<p class="mt-1 text-sm text-rose-700">{{ $message }}</p>@enderror</div>

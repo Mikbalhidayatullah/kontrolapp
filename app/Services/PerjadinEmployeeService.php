@@ -13,6 +13,7 @@ use Illuminate\Validation\ValidationException;
 class PerjadinEmployeeService
 {
     public const BANK_FIELDS = ['bank_account_name', 'bank_account_number', 'bank_name'];
+    public const PROFILE_FIELDS = ['division_name', 'position_name', 'employee_status'];
 
     public static function normalizeNip(mixed $value): mixed
     {
@@ -242,6 +243,9 @@ class PerjadinEmployeeService
     private function persistBank(PerjadinEmployee $employee, array $data, User $actor, bool $includeInstitution = false, bool $includeIdentity = false): void
     {
         $fields = $includeInstitution ? [...self::BANK_FIELDS, 'institution'] : self::BANK_FIELDS;
+        if ($includeInstitution || $includeIdentity) {
+            $fields = [...$fields, ...self::PROFILE_FIELDS];
+        }
         if ($includeIdentity) {
             $fields = [...$fields, 'name', 'nip'];
         }

@@ -14,6 +14,9 @@ class PerjadinEmployeeSeeder extends Seeder
     public const FIELDS = [
         'nip', 'name', 'institution', 'bank_account_name', 'bank_account_number',
         'bank_name', 'bank_version', 'bank_confirmed_at', 'source', 'deleted_at',
+        'division_name', 'position_name',
+        'attendance_order',
+        'employee_status',
     ];
 
     public function validateSnapshot(array $snapshot): array
@@ -27,6 +30,10 @@ class PerjadinEmployeeSeeder extends Seeder
             'employees.*.nip' => ['required', 'string', 'regex:/^[0-9]{18}$/D', 'distinct:strict'],
             'employees.*.name' => ['required', 'string', 'max:255'],
             'employees.*.institution' => ['nullable', 'string', 'max:255'],
+            'employees.*.division_name' => ['nullable', 'string', 'max:255'],
+            'employees.*.position_name' => ['nullable', 'string', 'max:255'],
+            'employees.*.attendance_order' => ['nullable', 'integer', 'min:0'],
+            'employees.*.employee_status' => ['nullable', \Illuminate\Validation\Rule::in(PerjadinEmployee::EMPLOYEE_STATUSES)],
             'employees.*.bank_account_name' => ['nullable', 'string', 'max:255'],
             'employees.*.bank_account_number' => ['nullable', 'string', 'regex:/^[0-9]{6,34}$/D'],
             'employees.*.bank_name' => ['nullable', 'string', 'max:100'],

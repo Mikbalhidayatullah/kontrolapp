@@ -22,11 +22,11 @@ class PerjadinEmployeeController extends Controller
             ->when($status === 'archived', fn ($q) => $q->onlyTrashed())
             ->when($keyword !== '', function ($query) use ($keyword): void {
                 $query->where(function ($query) use ($keyword): void {
-                    foreach (['name', 'nip', 'institution', ...PerjadinEmployeeService::BANK_FIELDS] as $field) {
+                    foreach (['name', 'nip', 'institution', ...PerjadinEmployeeService::PROFILE_FIELDS, ...PerjadinEmployeeService::BANK_FIELDS] as $field) {
                         $query->orWhere($field, 'like', '%'.$keyword.'%');
                     }
                 });
-            })->orderBy('name')->orderBy('id')->paginate(25)->withQueryString();
+            })->inDivisionOrder()->paginate(25)->withQueryString();
 
         return response()->view('perjadin-employees.index', ['title' => 'Daftar Rekening Pegawai', 'employees' => $employees, 'keyword' => $keyword, 'accountStatus' => $status])
             ->header('Cache-Control', 'private, no-store');
@@ -49,6 +49,9 @@ class PerjadinEmployeeController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'nip' => ['required', 'string', 'regex:/^\d{18}$/D', 'unique:perjadin_employees,nip'],
             'institution' => ['nullable', 'string', 'max:255'],
+            'division_name' => ['nullable', 'string', 'max:255'],
+            'position_name' => ['nullable', 'string', 'max:255'],
+            'employee_status' => ['nullable', Rule::in(PerjadinEmployee::EMPLOYEE_STATUSES)],
             'bank_account_name' => ['required', 'string', 'max:255'],
             'bank_account_number' => ['required', 'string', 'regex:/^\d{6,34}$/D'],
             'bank_name' => ['required', 'string', 'max:100'],
@@ -81,6 +84,9 @@ class PerjadinEmployeeController extends Controller
             'name' => ['sometimes', 'required', 'string', 'max:255'],
             'nip' => ['sometimes', 'required', 'string', 'regex:/^\d{18}$/D', Rule::unique('perjadin_employees', 'nip')->ignore($employee->id)],
             'institution' => ['nullable', 'string', 'max:255'],
+            'division_name' => ['nullable', 'string', 'max:255'],
+            'position_name' => ['nullable', 'string', 'max:255'],
+            'employee_status' => ['nullable', Rule::in(PerjadinEmployee::EMPLOYEE_STATUSES)],
             'bank_version' => ['required', 'integer', 'min:0'],
             'bank_account_name' => ['required', 'string', 'max:255'],
             'bank_account_number' => ['required', 'string', 'regex:/^\d{6,34}$/D'],
@@ -116,7 +122,7 @@ class PerjadinEmployeeController extends Controller
         if (mb_strlen($keyword) < 2) {
             return response()->json([])->header('Cache-Control', 'private, no-store');
         }
-        $columns = ['id', 'nip', 'name', 'institution'];
+        $columns = ['id', 'nip', 'name', 'institution', 'employee_status'];
         if (in_array($request->user()->role, ['admin', 'bendahara'], true)) {
             $columns = [...$columns, 'bank_account_name', 'bank_account_number', 'bank_name', 'bank_version'];
         }

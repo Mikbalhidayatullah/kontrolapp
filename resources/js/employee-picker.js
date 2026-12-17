@@ -47,6 +47,7 @@ export function initializeEmployeePickers(root = document) {
                             previousNip = nipKey(field('nip')?.value ?? '');
                             const executor = document.getElementById(picker.dataset.executorTarget || '');
                             if (executor && !executor.value.trim()) executor.value = employee.name;
+                            if (picker.dataset.statusTarget) applyEmployeeStatus(employee, document.getElementById(picker.dataset.statusTarget));
                             picker.querySelector('[data-employee-consent]').checked = false;
                             search.value = '';
                             close();
@@ -85,6 +86,13 @@ export function initializeEmployeePickers(root = document) {
 
 function nipKey(value) {
     return value.replace(/[\s\p{Z}\u0085\u200B\uFEFF]+/gu, '');
+}
+
+export function applyEmployeeStatus(employee, input) {
+    const status = employee.employee_status;
+    if (!input || !['PNS', 'PPPK', 'Disetarakan'].includes(status) || input.value === status) return;
+    input.value = status;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
 export function collectRecipientPayload(formData) {

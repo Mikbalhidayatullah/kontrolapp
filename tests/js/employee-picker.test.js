@@ -1,6 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { collectRecipientPayload, clearEmployeeIdentity, initializeEmployeePickers } from '../../resources/js/employee-picker.js';
+import { collectRecipientPayload, clearEmployeeIdentity, initializeEmployeePickers, applyEmployeeStatus } from '../../resources/js/employee-picker.js';
+
+test('selecting a saved employee fills known status and notifies grade controls only on change', () => {
+    const events=[];
+    const input={value:'PNS',dispatchEvent:event=>events.push(event.type)};
+    applyEmployeeStatus({employee_status:'PPPK'},input);
+    assert.equal(input.value,'PPPK');
+    assert.deepEqual(events,['change']);
+    applyEmployeeStatus({employee_status:'PPPK'},input);
+    applyEmployeeStatus({employee_status:null},input);
+    applyEmployeeStatus({employee_status:'INVALID'},input);
+    assert.equal(input.value,'PPPK');
+    assert.deepEqual(events,['change']);
+    applyEmployeeStatus({employee_status:'PNS'},null);
+});
 
 test('recipient payload preserves leading zeros and excludes unrelated fields', () => {
     const result = collectRecipientPayload(new Map([

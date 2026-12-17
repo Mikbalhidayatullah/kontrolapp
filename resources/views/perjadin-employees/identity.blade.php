@@ -5,7 +5,7 @@
     $oldEmployeeNip = old('employee_nip', $employeeEntry?->employee_nip);
     $oldEmployeeNip = is_scalar($oldEmployeeNip) ? (string) $oldEmployeeNip : '';
 @endphp
-<div class="mt-4 min-w-0 space-y-3" data-employee-picker data-executor-target="executor_name" data-search-url="{{ route('perjadin-employees.search') }}">
+<div class="mt-4 min-w-0 space-y-3" data-employee-picker data-executor-target="executor_name" data-status-target="employee_status" data-search-url="{{ route('perjadin-employees.search') }}">
     <div class="relative">
         <label for="employee_search" class="block text-sm font-medium text-slate-700">Pegawai Tersimpan</label>
         <input id="employee_search" type="search" autocomplete="off" data-employee-search aria-controls="employee-search-results" aria-expanded="false" placeholder="Cari nama atau NIP" class="mt-2 block w-full min-w-0 rounded-lg border border-slate-300 px-3 py-3 text-sm" />

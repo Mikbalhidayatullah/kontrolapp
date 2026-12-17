@@ -12,6 +12,7 @@
         <form data-form-heading data-summary-tone="finance" method="POST" action="{{ route('perjadin-employees.update', $employee) }}" class="space-y-5">
             @csrf
             @method('PUT')
+            @include('perjadin-employees.profile-fields')
             <input type="hidden" name="bank_version" value="{{ $oldScalar('bank_version', $employee->bank_version) }}" />
             @error('bank_version')<div class="text-sm text-amber-700">{{ $message }} <a href="{{ route('perjadin-employees.edit', $employee) }}" class="font-semibold underline">Muat Ulang</a></div>@enderror
             <div class="grid gap-5 sm:grid-cols-2">
